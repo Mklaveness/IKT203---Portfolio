@@ -3,7 +3,7 @@
 //
 
 #pragma once
-#include"TNode.h"
+#include"TNode.hpp"
 
 template<typename T>
 class TLinkedList {
