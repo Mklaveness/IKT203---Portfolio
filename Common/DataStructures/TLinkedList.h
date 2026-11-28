@@ -2,8 +2,7 @@
 // Created by mikae on 10.11.2026.
 //
 
-#ifndef MUSICPLAYER_TLINKEDLIST_H
-#define MUSICPLAYER_TLINKEDLIST_H
+#pragma once
 #include"TNode.h"
 
 template<typename T>
@@ -83,6 +82,3 @@ template<typename T>
 int TLinkedList<T>::GetCount() {
     return count;
 }
-
-
-#endif //MUSICPLAYER_TLINKEDLIST_H

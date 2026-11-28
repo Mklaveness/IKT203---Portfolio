@@ -2,8 +2,7 @@
 // Created by mikae on 10.11.2026.
 //
 
-#ifndef MUSICPLAYER_TNODE_H
-#define MUSICPLAYER_TNODE_H
+#pragma once
 
 //nodes for a doubly linked list
 //generalized with template
@@ -68,7 +67,3 @@ template<typename T>
 void TNode<T>::SetData(T* d) {
     data = d;
 }
-
-
-
-#endif //MUSICPLAYER_TNODE_H

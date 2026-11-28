@@ -2,8 +2,7 @@
 // Created by mikae on 15.11.2026.
 //
 
-#ifndef MUSICPLAYER_TQUEUE_H
-#define MUSICPLAYER_TQUEUE_H
+#pragma once
 #include<iostream>
 using namespace std;
 
@@ -58,8 +57,3 @@ template<typename T>
 bool TQueue<T>::IsEmpty() const{
     return front > back;
 }
-
-
-
-
-#endif //MUSICPLAYER_TQUEUE_H

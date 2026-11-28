@@ -2,8 +2,7 @@
 // Created by mikae on 26.11.2026.
 //
 
-#ifndef MUSICPLAYER_TSTACK_H
-#define MUSICPLAYER_TSTACK_H
+#pragma once
 #include<iostream>
 using namespace std;
 
@@ -59,5 +58,3 @@ void TStack<T>::ShowHistory() {
         cout << j++ << ". " << *data[i] << "\n";
     }
 }
-
-#endif //MUSICPLAYER_TSTACK_H
