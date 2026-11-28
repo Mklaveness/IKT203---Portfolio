@@ -1,8 +1,6 @@
 # 1. Define the Source Files
 # We list the .cpp files that need to be compiled into the library.
 set(READER_SOURCES
-
-
         GetRecordCount.cpp
         ReadGraph.cpp
         ReadMovies.cpp
