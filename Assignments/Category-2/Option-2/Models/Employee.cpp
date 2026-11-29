@@ -2,6 +2,9 @@
 #include <utility>
 #include "MiscUtils/RandomNumber.h"
 
+//LoadInnEmployees
+#include "StructureReader.h"
+
 std::string departmentToString(const EDepartment department)
 {
     switch (department) {
@@ -19,4 +22,30 @@ TEmployee::TEmployee(std::string firstName, std::string lastName) : firstName(st
 {
     //Assigns random department for each employee.
     department = static_cast<EDepartment>(getRandomNumber(0, DepartmentCount-1));
+}
+
+void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arraySize)
+{
+    //Uses ReadNamesFromFile to get each first and last name of each employee in the file, then adds them to the array and linkedlist
+    ReadNamesFromFile([&](const int aIndex, const int aTotalCount, const std::string& aFirstName, const std::string& aLastName)  {
+
+        //Creates a new array with the right amount of spaces
+        if (aIndex == 0) {
+            Arr = new TEmployee *[aTotalCount];
+        }
+
+        //Checks if the file is finished  or something wrong has happened.
+        if (aIndex >= aTotalCount) {
+            return false;
+        }
+        //Creates a new employee
+        TEmployee* currEmployee = new TEmployee(aFirstName, aLastName);
+        //Adds the employee to the array and the linked List,
+        Arr[aIndex] = currEmployee;
+        List.Append(currEmployee);
+        arraySize++;
+
+        //Tells the lamda function to make another iteration.
+        return true;
+    });
 }

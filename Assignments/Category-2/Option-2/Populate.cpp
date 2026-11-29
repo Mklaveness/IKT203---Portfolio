@@ -6,7 +6,7 @@
 #include "../../Common/DataStructures/TLinkedList.hpp"
 
 
-void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arraySize)
+/*void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arraySize)
 {
     //Uses ReadNamesFromFile to get each first and last name of each employee in the file, then adds them to the array and linkedlist
     ReadNamesFromFile([&](const int aIndex, const int aTotalCount, const std::string& aFirstName, const std::string& aLastName)  {
@@ -31,3 +31,4 @@ void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arra
         return true;
     });
 }
+*/

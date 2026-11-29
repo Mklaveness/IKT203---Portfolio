@@ -20,7 +20,9 @@ else()
       PRIVATE
         "Option-2/app.cpp" 
         "Option-2/app.h"
-            "Option-2/Employee.h"
+            "Option-2/Models/Employee.h"
+            "Option-2/Models/Employee.cpp"
+            "Option-2/Populate.cpp"
     )
     target_compile_definitions(Category-2 PRIVATE "CATEGORY_2_OPTION=2")
 endif()
