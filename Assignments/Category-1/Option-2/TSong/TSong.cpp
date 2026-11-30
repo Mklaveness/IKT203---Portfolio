@@ -30,8 +30,8 @@ int TSong::GetSeconds() {
 
 
 
-ostream& operator<<(ostream& os, const TSong& TSong)
+ostream& operator<<(ostream& os, const TSong& Song)
 {
-    os << "Song: " << TSong.name << " - " << "Artist: " << TSong.artist << "\n";
+    os << "Song: " << Song.name << " - " << "Artist: " << Song.artist << "\n";
     return os;
 }

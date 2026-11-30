@@ -1,4 +1,4 @@
-﻿// Option 2 part of Assignments/Category-1
+// Option 2 part of Assignments/Category-1
 #include "app.h"
 
 #include <iostream>
@@ -13,6 +13,8 @@
 #include "TSong/TSong.h"
 #include "UI/UI.h"
 #include "SongPlayer/TSongPlayer.h"
+
+
 
 using namespace std;
 
@@ -39,26 +41,15 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
                 break;
             }
             case 2: {
-                if (nowPlaying == nullptr) nowPlaying = songPlayer.PlayNextSong();
-                while (nowPlaying != nullptr) {
-                    ESongStatus result = songPlayer.PlaySong(nowPlaying);
-                    if (result == ESongStatus::Stopped) break;
-
-                    historyStack.Push(nowPlaying);
-                    nowPlaying = songPlayer.PlayNextSong();
-                }
+                nowPlaying = songPlayer.PlayNextSong(nowPlaying, historyStack);
                 break;
             }
             case 3: {
-                if (nowPlaying != nullptr) {
-                    historyStack.Push(nowPlaying);
-                }
-                nowPlaying = songPlayer.PlayNextSong();
+                nowPlaying = songPlayer.PlayPreviousSong(historyStack);
                 break;
             }
-            case 4: nowPlaying = songPlayer.PlayPreviousSong(historyStack); break;
-            case 5: historyStack.ShowHistory(); break;
-            case 7: isRunning = false; break;
+            case 4: HistoryScreen(historyStack); break;
+            case 5: isRunning = false; break;
         }
     }
     return 0;

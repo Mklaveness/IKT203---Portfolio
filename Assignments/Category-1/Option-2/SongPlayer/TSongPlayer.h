@@ -15,13 +15,6 @@
 #define NOMINMAX              // unngår at min/max blir makroer
 #include <windows.h>
 
-enum ESongStatus {
-    Unplayed,
-    Finished,
-    Skipped,
-    Paused,
-    Stopped
-};
 
 class TSongPlayer {
 private:
@@ -32,9 +25,8 @@ public:
     TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue);
     ~TSongPlayer() = default;
 
-    TSong* PlayNextSong();
+    TSong* PlayNextSong(TSong* current, TStack<TSong> &history);
     TSong* PlayPreviousSong(TStack<TSong> &history);
-    ESongStatus PlaySong(TSong* song);
 };
 
 

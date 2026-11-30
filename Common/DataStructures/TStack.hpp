@@ -20,7 +20,7 @@ public:
     T* Peek();
     void Push(T* item);
     bool IsEmpty();
-    void ShowHistory();
+    void PrintElements();
 };
 
 template<typename T>
@@ -39,6 +39,7 @@ T* TStack<T>::Peek() {
 
 template<typename T>
 void TStack<T>::Push(T* item) {
+    if (item == nullptr){return;}
     if ((MAX_SIZE - 1) == front){cout << "Could not add to stack, stack full"; return;}
 
     data[++front] = item;
@@ -51,10 +52,10 @@ bool TStack<T>::IsEmpty() {
 }
 
 template<typename T>
-void TStack<T>::ShowHistory() {
+void TStack<T>::PrintElements() {
     if (IsEmpty()){cout << "no elements to show: list is empty"; return;}
-    for (int i = front; i < front; i++) {
-        int j = 1;
-        cout << j++ << ". " << *data[i] << "\n";
+
+    for (int i = front; i >= 0; i--) {
+        cout << (i + 1) << ". " << *data[i];
     }
 }
