@@ -1,9 +1,7 @@
 # "ON" = build Option 1, "OFF" = build Option 2.
-option(BUILD_CATEGORY_2_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" ON)
+option(BUILD_CATEGORY_2_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" OFF)
 
 add_executable(Category-2
-    
-    
     main.cpp
 )
 
@@ -22,6 +20,9 @@ else()
       PRIVATE
         "Option-2/app.cpp" 
         "Option-2/app.h"
+            "Option-2/Models/Employee.h"
+            "Option-2/Models/Employee.cpp"
+            "Option-2/Populate.cpp"
     )
     target_compile_definitions(Category-2 PRIVATE "CATEGORY_2_OPTION=2")
 endif()
