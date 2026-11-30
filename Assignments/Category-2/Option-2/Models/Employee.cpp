@@ -1,6 +1,7 @@
 #include "Employee.h"
 #include <utility>
 #include "MiscUtils/RandomNumber.h"
+#include <cctype>
 
 //LoadInnEmployees
 #include "StructureReader.h"

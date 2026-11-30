@@ -25,8 +25,8 @@ public:
     //Constructor
     TEmployee(std::string firstName, std::string lastName);
 
-    const std::string& getFirstName() { return firstName; }
-    const std::string& getLastName() { return lastName; }
+    const std::string& getFirstName() const{ return firstName; }
+    const std::string& getLastName() const { return lastName; }
     EDepartment getDepartment() const { return department; }
 
 private:
