@@ -3,6 +3,7 @@
 #include <ostream>
 #include <string>
 #include "../../../Common/DataStructures/TLinkedList.hpp"
+#include "MiscUtils/MergeSortList.h"
 #include "Models/Employee.h"
 
 int compareStringIgnoreUpperCase(const std::string& a, const std::string& b)
@@ -50,11 +51,18 @@ int RunApp(int argc, char* argv[]) {
 
 	loadInnEmployees(masterArray, masterList, arraySize);
 
-	masterList.mergeSort(FCompareBanKAccount);
+	TMergeSort<TEmployee>::MergeSort(masterList, FCompareBanKAccount);
 
-	std::cout<<"First name: "<<masterList.GetObject(1)->getFirstName()<<" Last name: "<<masterList.GetObject(1)->getLastName()<<std::endl;
+	std::cout<<"Sorted ----------------------------------------"<<std::endl;
 
 
+
+	for (int i = 0; i < masterList.GetCount(); i++) {
+		TEmployee* temp = masterList.GetObject(i);
+		if (temp != nullptr) {
+			temp->print();
+		}
+	}
 	std::cout<<masterList.GetCount()<<arraySize<<std::endl;
 
 	return 0;

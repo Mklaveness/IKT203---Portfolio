@@ -3,6 +3,12 @@
 //
 
 #pragma once
+template<typename T>
+class TLinkedList;
+
+
+template<typename T>
+class TMergeSort;
 
 //nodes for a doubly linked list
 //generalized with template
@@ -16,6 +22,12 @@ private:
     //pointer to previous node
     TNode<T>* previous;
 
+    //setters
+    void SetNext(TNode<T>* node);
+    void SetPrev(TNode<T>* node);
+    void SetData(T* d);
+
+
 public:
     //constructor that sets value of node
     TNode(T* d);
@@ -25,10 +37,11 @@ public:
     TNode<T>* GetNext();
     TNode<T>* GetPrev();
 
-    //setters
-    void SetNext(TNode<T>* node);
-    void SetPrev(TNode<T>* node);
-    void SetData(T* d);
+
+
+    friend class TLinkedList<T>;
+    friend class TMergeSort<T>;
+
 };
 
 //contructor

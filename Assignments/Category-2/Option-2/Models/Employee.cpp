@@ -5,6 +5,7 @@
 
 //LoadInnEmployees
 #include "StructureReader.h"
+#include "iostream"
 
 std::string departmentToString(const EDepartment department)
 {
@@ -49,4 +50,13 @@ void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arra
         //Tells the lamda function to make another iteration.
         return true;
     });
+}
+
+
+void TEmployee::print() const
+{
+    std::cout<<"---------------------"<<std::endl;
+    std::cout<<"First name: "<<getFirstName()<<std::endl<<"Last name: "<<getLastName()<<std::endl;
+    std::cout<<"Department: "<<departmentToString(getDepartment())<<std::endl;
+    std::cout<<"---------------------"<<std::endl;
 }

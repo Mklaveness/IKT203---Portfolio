@@ -29,11 +29,12 @@ public:
     const std::string& getLastName() const { return lastName; }
     EDepartment getDepartment() const { return department; }
 
+    void print() const;
+
 private:
     std::string firstName;
     std::string lastName;
     EDepartment department;
-
 };
 
 
