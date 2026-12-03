@@ -1,0 +1,8 @@
+//
+// Created by sverre on 12/3/26.
+//
+
+#ifndef IKT203_PORTFOLIO_GRAPHLOADER_H
+#define IKT203_PORTFOLIO_GRAPHLOADER_H
+
+#endif //IKT203_PORTFOLIO_GRAPHLOADER_H
