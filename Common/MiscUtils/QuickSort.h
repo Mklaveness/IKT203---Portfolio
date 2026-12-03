@@ -1,7 +1,5 @@
 #pragma once
-#include <functional>
-template<typename T>
-using FCompareFunction = std::function<bool(const T* a, const T* b)>;
+#include "CompareFunctions.h"
 
 
 template<typename T>

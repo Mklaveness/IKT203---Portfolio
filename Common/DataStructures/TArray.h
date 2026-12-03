@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 
 template <typename T>
 class TArray {
@@ -16,6 +17,8 @@ class TArray {
     int GetSize() const { return arrayIdx;}
     void Swap(int idx1, int idx2);
     void SetCapacity(int newCapacity);
+
+    void Print();
 
     //Prevent coping the array, which can lead to accidentally sharing the pointers.
     TArray(const TArray& a) = delete;
@@ -96,5 +99,16 @@ void TArray<T>::SetCapacity(int newCapacity)
 
     data = newArray;
     capacity = newCapacity;
+}
 
+template <typename T>
+void TArray<T>::Print()
+{
+    for (int i = 0; i < arrayIdx; i++) {
+        std::cout<<"---------------------"<<std::endl;
+        std::cout<<"First name: "<<data[i]->getFirstName()<<std::endl<<"Last name: "<<data[i]->getLastName()<<std::endl;
+        std::cout<<"Department: "<<data[i]->departmentToString(data[i]->getDepartment())<<std::endl;
+        std::cout<<"---------------------"<<std::endl;
+
+    }
 }

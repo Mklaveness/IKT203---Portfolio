@@ -1,24 +1,23 @@
 #pragma once
-#include <functional>
 #include "DataStructures/TLinkedList.hpp"
+#include "CompareFunctions.h"
 //Merge Sort
 
 template<typename T>
 class TMergeSort {
 public:
-    using FCompare = std::function<bool(const T* a, const T* b)>;
 
 
-    static void MergeSort(TLinkedList<T>& list, FCompare comp);
+    static void Sort(TLinkedList<T>& list, const FCompareFunction<T>& comp);
 
     private:
-    static TNode<T>* mergeSortRecursive(TNode<T>* startNode, FCompare& comp,int length);
-    static TNode<T>* merge(TNode<T>* leftNode, TNode<T>* rightNode, FCompare& comp);
+    static TNode<T>* mergeSortRecursive(TNode<T>* startNode,int length, const FCompareFunction<T> & comp);
+    static TNode<T>* merge(TNode<T>* leftNode, TNode<T>* rightNode, const FCompareFunction<T>& comp);
 };
 
 
 template<typename T>
-void TMergeSort<T>::MergeSort(TLinkedList<T>& list,FCompare comp)
+void TMergeSort<T>::Sort(TLinkedList<T>& list, const FCompareFunction<T>& comp)
 {
     int count = list.GetCount();
     TNode<T>* head = list.GetHead();
@@ -31,7 +30,7 @@ void TMergeSort<T>::MergeSort(TLinkedList<T>& list,FCompare comp)
     lastNode->SetNext(nullptr);
 
     //Sets the dummy node to the first node after it has been sorted
-    head->SetNext(mergeSortRecursive(head->GetNext(), comp, count));
+    head->SetNext(mergeSortRecursive(head->GetNext(), count, comp));
 
     //Sets prev pointers
     TNode<T>* curr = head;
@@ -46,7 +45,7 @@ void TMergeSort<T>::MergeSort(TLinkedList<T>& list,FCompare comp)
     tail->SetPrev(curr);
 }
 template<typename T>
-TNode<T>* TMergeSort<T>::merge(TNode<T>* leftNode, TNode<T>* rightNode, FCompare& comp)
+TNode<T>* TMergeSort<T>::merge(TNode<T>* leftNode, TNode<T>* rightNode, const FCompareFunction<T>& comp)
 {
     //Checks if any nodes are empty
     if (leftNode == nullptr) { return rightNode; }
@@ -92,7 +91,7 @@ TNode<T>* TMergeSort<T>::merge(TNode<T>* leftNode, TNode<T>* rightNode, FCompare
 
 }
 template<typename T>
-TNode<T>* TMergeSort<T>::mergeSortRecursive(TNode<T>* startNode, FCompare& comp, int length)
+TNode<T>* TMergeSort<T>::mergeSortRecursive(TNode<T>* startNode, int length, const FCompareFunction<T>& comp)
 {
     if (length <= 1) {
         return startNode;
@@ -114,8 +113,8 @@ TNode<T>* TMergeSort<T>::mergeSortRecursive(TNode<T>* startNode, FCompare& comp,
     middleNode->SetNext(nullptr);
 
 
-    TNode<T>* leftNode = mergeSortRecursive(startNode, comp, leftLength);
-    TNode<T>* rightNode = mergeSortRecursive(rightNodeStart, comp, rightLength);
+    TNode<T>* leftNode = mergeSortRecursive(startNode, leftLength, comp);
+    TNode<T>* rightNode = mergeSortRecursive(rightNodeStart, rightLength, comp);
 
     return merge(leftNode, rightNode, comp);
 }
