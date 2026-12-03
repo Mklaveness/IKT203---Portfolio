@@ -20,7 +20,9 @@ public:
     TNode<T>* GetHead();
     TNode<T>* GetTail();
 
-
+    //Prevents coping the list.
+    TLinkedList(TLinkedList<T>&) = delete;
+    TLinkedList<T>* operator=(TLinkedList<T>* list) = delete;
 private:
     TNode<T>* head;
     TNode<T>* tail;

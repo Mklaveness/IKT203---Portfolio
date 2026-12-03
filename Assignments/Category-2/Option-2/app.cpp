@@ -3,10 +3,12 @@
 #include <ostream>
 #include <string>
 #include "../../../Common/DataStructures/TLinkedList.hpp"
+#include "DataStructures/TArray.h"
 #include "MiscUtils/MergeSortList.h"
+#include "MiscUtils/QuickSort.h"
 #include "Models/Employee.h"
 
-int compareStringIgnoreUpperCase(const std::string& a, const std::string& b)
+int FCompareStrings(const std::string& a, const std::string& b)
 {
 	//Gets the length of the shortest name.
 	size_t size = (a.length() < b.length()) ? a.length() : b.length();
@@ -24,46 +26,64 @@ int compareStringIgnoreUpperCase(const std::string& a, const std::string& b)
 	else return (a.length() < b.length()) ? -1 : 1;
 }
 
-bool FCompareBanKAccount(const TEmployee* a, const TEmployee* b)
+bool FCompareEmployeeNames(const TEmployee* a, const TEmployee* b)
 {
 	if (a == nullptr || b == nullptr) {
 		return false;
 	}
 	//Compares last names
-	int check = compareStringIgnoreUpperCase(a->getLastName(), b->getLastName());
+	int check = FCompareStrings(a->getLastName(), b->getLastName());
 	if (check == -1) { return true; } //If a comes first
 	if (check == 1) { return false; } //If b comes first
 
 	//Checks first names
-	check = compareStringIgnoreUpperCase(a->getFirstName(), b->getFirstName());
+	check = FCompareStrings(a->getFirstName(), b->getFirstName());
 	if (check == -1) { return true; }
 	if (check == 1) { return false; }
 
 	//Names are identical. a does not come before b
 	return false;
 }
+bool FCompareDepartments(const TEmployee* a, const TEmployee* b)
+{
+	if (a == nullptr || b == nullptr) {
+		return false;
+	}
+	int check = FCompareStrings(TEmployee::departmentToString( a->getDepartment()),TEmployee::departmentToString(b->getDepartment()));
+	if (check == -1) { return true; }
+	if (check == 1) { return false; }
+
+	return FCompareEmployeeNames(a,b);
+}
 
 int RunApp(int argc, char* argv[]) {
 	std::cout << "Runs 2"<<std::endl;
 	int arraySize = 0;
 	TLinkedList<TEmployee> masterList(true);
-	TEmployee** masterArray = nullptr;
+	TArray<TEmployee> masterArray(100, false);
 
-	loadInnEmployees(masterArray, masterList, arraySize);
+	loadInnEmployees(&masterArray, masterList, arraySize);
 
-	TMergeSort<TEmployee>::MergeSort(masterList, FCompareBanKAccount);
+	TMergeSort<TEmployee>::MergeSort(masterList, FCompareEmployeeNames);
 
 	std::cout<<"Sorted ----------------------------------------"<<std::endl;
 
 
 
-	for (int i = 0; i < masterList.GetCount(); i++) {
+	/*for (int i = 0; i < masterList.GetCount(); i++) {
 		TEmployee* temp = masterList.GetObject(i);
 		if (temp != nullptr) {
 			temp->print();
 		}
+	}*/
+	TQuickSort<TEmployee>::Sort(masterArray.GetArray(),masterArray.GetSize(), FCompareDepartments);
+	for (int i = 0; i < masterArray.GetSize(); i++) {
+		TEmployee* temp = masterArray.GetObject(i);
+		if (temp != nullptr) {
+			temp->print();
+		}
 	}
-	std::cout<<masterList.GetCount()<<arraySize<<std::endl;
+	std::cout<<masterList.GetCount()<<masterArray.GetSize()<<std::endl;
 
 	return 0;
 }

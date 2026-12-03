@@ -55,6 +55,7 @@ TNode<T>* TMergeSort<T>::merge(TNode<T>* leftNode, TNode<T>* rightNode, FCompare
 
     //Sets the new startNode to either the left node or the right node
     TNode<T>* newStartNode;
+    //If the right node comes before the left node, it becomes the new start
     if (comp(rightNode->GetData(), leftNode->GetData())) {
         newStartNode = rightNode;
         rightNode = rightNode->GetNext();

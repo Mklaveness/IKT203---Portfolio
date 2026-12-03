@@ -6,8 +6,9 @@
 //LoadInnEmployees
 #include "StructureReader.h"
 #include "iostream"
+#include "DataStructures/TArray.h"
 
-std::string departmentToString(const EDepartment department)
+std::string TEmployee::departmentToString(const EDepartment department)
 {
     switch (department) {
         case IT: return "IT";
@@ -26,14 +27,14 @@ TEmployee::TEmployee(std::string firstName, std::string lastName) : firstName(st
     department = static_cast<EDepartment>(getRandomNumber(0, DepartmentCount-1));
 }
 
-void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arraySize)
+void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List, int& arraySize)
 {
     //Uses ReadNamesFromFile to get each first and last name of each employee in the file, then adds them to the array and linkedlist
     ReadNamesFromFile([&](const int aIndex, const int aTotalCount, const std::string& aFirstName, const std::string& aLastName)  {
 
         //Creates a new array with the right amount of spaces
         if (aIndex == 0) {
-            Arr = new TEmployee *[aTotalCount];
+            Arr->SetCapacity(aTotalCount);
         }
 
         //Checks if the file is finished  or something wrong has happened.
@@ -43,7 +44,7 @@ void loadInnEmployees(TEmployee* *& Arr, TLinkedList<TEmployee>& List, int& arra
         //Creates a new employee
         TEmployee* currEmployee = new TEmployee(aFirstName, aLastName);
         //Adds the employee to the array and the linked List,
-        Arr[aIndex] = currEmployee;
+        Arr->Add(currEmployee);
         List.Append(currEmployee);
         arraySize++;
 
