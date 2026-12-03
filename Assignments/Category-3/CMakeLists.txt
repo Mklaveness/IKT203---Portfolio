@@ -3,6 +3,7 @@ option(BUILD_CATEGORY_3_OPTION_1 "Build Assignment-Category 3 Option 1 (Standard
 
 add_executable(Category-3
     main.cpp
+        Option-2/Trees/AVLTree.h
 )
 
 # Conditionally add the correct source file
