@@ -4,43 +4,53 @@
 
 #pragma once
 #include<iostream>
-using namespace std;
+#include"TNode.hpp"
 
 template<typename T>
 class TQueue {
 private:
-    static const int MAX_SIZE = 400;
-    T* data[MAX_SIZE];
-    int front = 0;
-    int back = -1;
+    TNode<T>* head;
+    TNode<T>* tail;
 
 public:
-    explicit TQueue() = default;
+    TQueue() : head(new TNode<T>(nullptr)), tail(head) {}
+    ~TQueue() {
+        while (head != nullptr) {
+            TNode<T>* next = head->next;
+            delete head;
+            head = next;
+        }
+    }
 
     void Enqueue(T* item);
-    void Dequeue();
+    T* Dequeue();
     T* Peek();
     bool IsEmpty() const;
+
+    friend class TNode<T>;
 };
 
 template<typename T>
 void TQueue<T>::Enqueue(T* item) {
-    if (back == (MAX_SIZE - 1)) {
-        cout <<  "Could not add item to list: queue full" << endl;
-    }
-    else {
-        data[++back] = item;
-    }
+    TNode<T>* newNode = new TNode<T>(item);
+    tail->next = newNode;
+    tail = newNode;
 }
 
 template<typename T>
-void TQueue<T>::Dequeue() {
+T* TQueue<T>::Dequeue() {
     if (IsEmpty()) {
-        cout << "could not remove from list: list empty" << endl;
+        std::cout << "could not remove from list: list empty" << std::endl;
+        return nullptr;
     }
-    else {
-        data[front++];
+    TNode<T>* cur = head->next;
+    head->next = cur->next;
+    if (cur == tail) {
+        tail = head;
     }
+    T* data = cur->data;
+    delete cur;
+    return data;
 }
 
 template<typename T>
@@ -49,11 +59,14 @@ T* TQueue<T>::Peek() {
         return nullptr;
     }
     else {
-        return data[front];
+        return head->next->data;
     }
 }
 
 template<typename T>
 bool TQueue<T>::IsEmpty() const{
-    return front > back;
+    if (tail == nullptr) {
+        return true;
+    }
+    return false;
 }

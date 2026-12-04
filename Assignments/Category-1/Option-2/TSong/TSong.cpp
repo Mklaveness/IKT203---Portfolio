@@ -5,33 +5,25 @@
 #include "TSong.h"
 
 
-TSong::TSong(const string& name, const string& artist, const string& album, int minutes, int seconds) : name(name), artist(artist), album(album), minutes(minutes), seconds(seconds){}
+TSong::TSong(const string& artist, const string& title, const string& year, const string& genre, const string& source) :
+title(title), artist(artist), year(year), genre(genre), source(source){}
 TSong::~TSong(){}
 
 
 
 
 string TSong::GetName() {
-    return name;
+    return title;
 }
 string TSong::GetArtist() {
     return artist;
 }
-string TSong::GetAlbum() {
-    return album;
-}
-int TSong::GetMinutes() {
-    return minutes;
-}
 
-int TSong::GetSeconds() {
-    return seconds;
-}
 
 
 
 ostream& operator<<(ostream& os, const TSong& Song)
 {
-    os << "Song: " << Song.name << " - " << "Artist: " << Song.artist << "\n";
+    os << "Song: " << Song.title << " - " << "Artist: " << Song.artist << "\n";
     return os;
 }

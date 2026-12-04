@@ -10,6 +10,12 @@ class TLinkedList;
 template<typename T>
 class TMergeSort;
 
+template<typename T>
+class TQueue;
+
+template<typename T>
+class TStack;
+
 //nodes for a doubly linked list
 //generalized with template
 template<typename T>
@@ -41,7 +47,8 @@ public:
 
     friend class TLinkedList<T>;
     friend class TMergeSort<T>;
-
+    friend class TQueue<T>;
+    friend class TStack<T>;
 };
 
 //contructor

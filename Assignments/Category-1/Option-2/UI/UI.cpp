@@ -81,19 +81,3 @@ void HistoryScreen(TStack<TSong> &history) {
     }
     return;
 }
-
-
-
-
-
-void testData(TLinkedList<TSong>* list) {
-    TSong* a = new TSong("Savner en Person", "Marstein", "Singel", 3, 20);
-    TSong* b = new TSong("Postkort", "Gjenfodt Kultur", "Roser", 2, 30);
-    TSong* c = new TSong("Kom og betal", "Undergrunn", "UG", 2, 10);
-    TSong* d = new TSong("Fa det pa", "Kjartan Lauritsen", "per", 4, 0);
-
-    list->Append(a);
-    list->Append(b);
-    list->Append(c);
-    list->Append(d);
-}

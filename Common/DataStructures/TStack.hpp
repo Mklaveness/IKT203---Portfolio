@@ -4,58 +4,66 @@
 
 #pragma once
 #include<iostream>
-using namespace std;
+
 
 template<typename T>
 class TStack {
 private:
-    static const int MAX_SIZE = 400;
-    T* data[MAX_SIZE];
-    int front = -1;
+    TNode<T>* top;
+
 
 public:
-    explicit TStack() = default;
+    TStack() : top(nullptr){}
 
-    void Pop();
+
+    T* Pop();
     T* Peek();
     void Push(T* item);
     bool IsEmpty();
     void PrintElements();
+
+    friend class TNode<T>;
 };
 
 template<typename T>
-void TStack<T>::Pop() {
-    if (IsEmpty()){cout << "stack emtpy could not pop"; return;}
-
-    front--;
+T* TStack<T>::Pop() {
+    if (IsEmpty()){std::cout << "stack emtpy could not pop"; return nullptr;}
+    TNode<T>* curr = top;
+    top = top->next;
+    T* data = curr->data;
+    delete curr;
+    return data;
 }
 
 template<typename T>
 T* TStack<T>::Peek() {
-    if (IsEmpty()){cout << "stack empty could not pop"; return nullptr;}
+    if (IsEmpty()){std::cout << "stack empty could not pop"; return nullptr;}
 
-    return data[front];
+    return top->data;
 }
 
 template<typename T>
 void TStack<T>::Push(T* item) {
     if (item == nullptr){return;}
-    if ((MAX_SIZE - 1) == front){cout << "Could not add to stack, stack full"; return;}
-
-    data[++front] = item;
+    TNode<T>* newNode = new TNode(item);
+    newNode->next = top;
+    top = newNode;
 }
 
 template<typename T>
 bool TStack<T>::IsEmpty() {
-    if (front == -1) {return true;}
-    else{return false;}
+    if (top == nullptr) {
+        return true;
+    }
+    return false;
 }
 
 template<typename T>
 void TStack<T>::PrintElements() {
-    if (IsEmpty()){cout << "no elements to show: list is empty"; return;}
-
-    for (int i = front; i >= 0; i--) {
-        cout << (i + 1) << ". " << *data[i];
+    if (IsEmpty()){std::cout << "no elements to show: list is empty"; return;}
+    TNode<T>* cur = top;
+    while (cur != nullptr) {
+        std::cout << *(cur->data);
+        cur = cur->next;
     }
 }
