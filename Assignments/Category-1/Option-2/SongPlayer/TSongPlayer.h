@@ -24,7 +24,7 @@ public:
     TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue);
     ~TSongPlayer() = default;
 
-
+    
     TSong* PlayNextSong(TSong* current, TStack<TSong> &history);
     TSong* PlayPreviousSong(TStack<TSong> &history);
 };

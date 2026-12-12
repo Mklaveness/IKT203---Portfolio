@@ -13,7 +13,6 @@ void PrintSong(TSong* song) {
 }
 
 
-
 void ShowNowPlaying(TSong* song) {
     ClearScreen();
     cout << "== MUSIC PLAYER ==" << "\n";
@@ -56,7 +55,7 @@ void BrowseLibrary(TLinkedList<TSong>& lib, TQueue<TSong>& wish, TQueue<TSong>& 
         cin >> dir;
         switch (dir) {
             case 1: if (libChoice <= 1){message = "Go back not possible(you are at the start of the library)";} else{libChoice--;} break;
-            case 2: if (libChoice >= lib.GetCount()){message = "Not possible no more songs in library";} else {libChoice++;} break;
+            case 2: if (libChoice >= (lib.GetCount() - 1)){message = "Not possible no more songs in library";} else {libChoice++;} break;
             case 3: wish.Enqueue(lib.GetObject(libChoice)); message = "Song added to wish queue"; break;
             case 4: main.Enqueue(lib.GetObject(libChoice)); message = "Song added to main queue"; break;
             case 5: ClearScreen(); esc = false; break;

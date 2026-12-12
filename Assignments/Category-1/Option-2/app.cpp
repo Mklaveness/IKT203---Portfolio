@@ -10,6 +10,7 @@
 #include "DataStructures/TStack.hpp"
 
 // Musikkspesifikk kode (ligger i Option-2/)
+#include "SongLibrary/TSongLibrary.h"
 #include "TSong/TSong.h"
 #include "UI/UI.h"
 #include "SongPlayer/TSongPlayer.h"
@@ -19,7 +20,9 @@
 using namespace std;
 
 int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
-    TLinkedList<TSong> songLibrary(false);
+    TSongLibrary songLibrary(10,true);
+    songLibrary.LoadSongs();
+
     TQueue<TSong> mainQueue;
     TQueue<TSong> wishQueue;
     TSongPlayer songPlayer(wishQueue, mainQueue);
@@ -36,7 +39,7 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
         switch (menuChoice) {
             case 1: {
-                BrowseLibrary(songLibrary, wishQueue, mainQueue, libChoice);
+                BrowseLibrary(songLibrary.GetLibrary(), wishQueue, mainQueue, libChoice);
                 break;
             }
             case 2: {
