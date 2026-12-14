@@ -59,7 +59,6 @@ int RunApp(int argc, char* argv[]) {
 			case 4:
 				TQuickSort<TEmployee>::Sort(masterArray.GetArray(),masterArray.GetSize(), FCompareDepartments);
 				std::cout<<"Sorted by department with quick Sort"<<std::endl;
-
 				break;
 			case 5: {
 				if (!isSorted) {
@@ -71,13 +70,11 @@ int RunApp(int argc, char* argv[]) {
 				for (TNode<TEmployee>* n = masterList.GetHead()->GetNext(); n != masterList.GetTail(); n = n->GetNext()) {
 					binarySearchArray.Add(n->GetData());
 				}
-
 				std::string firstName, lastName;
 				std::cout<<"Write the last name: "<<std::endl;
 				std::cin>> lastName;
 				std::cout<<"Write the first name: "<<std::endl;
 				std::cin >> firstName;
-
 				TEmployee* key = new TEmployee(firstName, lastName);
 				int result = TBinarySearch<TEmployee>::Search(binarySearchArray.GetArray(),binarySearchArray.GetSize(),key, FCompareEmployeeNames);
 

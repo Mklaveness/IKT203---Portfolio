@@ -1,7 +1,3 @@
-//
-// Created by mikae on 15.11.2026.
-//
-
 #pragma once
 #include<iostream>
 #include"TNode.hpp"

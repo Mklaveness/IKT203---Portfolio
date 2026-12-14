@@ -2,10 +2,9 @@
 #include <random>
 #include <type_traits>
 
-
 //Generic random number generator for integrals or decimal numbers
 template <typename T>
-T getRandomNumber(T min, T max)
+T GetRandomNumber(T min, T max)
 {
     static std::mt19937 gen(std::random_device{}());
     //Checks if the template is an integral
@@ -19,5 +18,5 @@ T getRandomNumber(T min, T max)
         return Random(gen);
     }
     //Compile error if T is not a number
-    else { static_assert(std::is_integral_v<T> || std::is_floating_point_v<T>, "Wrong type in getRandomNumber"); }
+    else { static_assert(std::is_integral_v<T> || std::is_floating_point_v<T>, "Wrong type in GetRandomNumber"); }
 }

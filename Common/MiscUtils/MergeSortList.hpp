@@ -2,7 +2,6 @@
 #include "DataStructures/TLinkedList.hpp"
 #include "CompareFunctions.hpp"
 
-
 template<typename T>
 class TMergeSort {
     static TNode<T>* MergeSortRecursive(TNode<T>* startNode,int length, const FCompareFunction<T> & comp);

@@ -2,7 +2,6 @@
 #include <utility>
 #include "MiscUtils/RandomNumber.hpp"
 #include <cctype>
-
 //LoadInnEmployees
 #include "StructureReader.h"
 #include "iostream"
@@ -20,11 +19,10 @@ std::string TEmployee::departmentToString(const EDepartment department)
     }
 }
 
-//Constructor
 TEmployee::TEmployee(std::string firstName, std::string lastName) : firstName(std::move(firstName)), lastName(std::move(lastName))
 {
     //Assigns random department for each employee.
-    department = static_cast<EDepartment>(getRandomNumber(0, DepartmentCount-1));
+    department = static_cast<EDepartment>(GetRandomNumber(0, DepartmentCount-1));
 }
 
 void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List)

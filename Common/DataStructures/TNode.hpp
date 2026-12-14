@@ -1,7 +1,3 @@
-//
-// Created by mikae on 10.11.2026.
-//
-
 #pragma once
 template<typename T>
 class TLinkedList;
