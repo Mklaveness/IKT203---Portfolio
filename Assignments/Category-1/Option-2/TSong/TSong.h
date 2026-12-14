@@ -11,9 +11,6 @@
 
 using namespace std;
 
-
-
-
 class TSong {
 private:
     string artist;
@@ -26,7 +23,6 @@ private:
 
 public:
     TSong(const string& artist, const string& title, const string& year, const string& genre, const string& source);
-    ~TSong();
 
     string GetName();
     string GetArtist();

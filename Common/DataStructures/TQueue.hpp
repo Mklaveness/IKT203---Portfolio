@@ -32,7 +32,7 @@ public:
 
 template<typename T>
 void TQueue<T>::Enqueue(T* item) {
-    TNode<T>* newNode = new TNode<T>(item);
+    auto* newNode = new TNode<T>(item);
     tail->next = newNode;
     tail = newNode;
 }
@@ -65,7 +65,7 @@ T* TQueue<T>::Peek() {
 
 template<typename T>
 bool TQueue<T>::IsEmpty() const{
-    if (tail == nullptr) {
+    if (head->next == nullptr) {
         return true;
     }
     return false;

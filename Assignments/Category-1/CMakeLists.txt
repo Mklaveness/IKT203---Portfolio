@@ -5,7 +5,11 @@ add_executable(Category-1
     
     
     main.cpp
+        Option-2/SongLibrary/TSongLibrary.cpp
+        Option-2/SongLibrary/TSongLibrary.h
 )
+
+target_link_libraries(Category-1 PRIVATE StructureReader DebugUtils)
 
 # Conditionally add the correct source file
 if(BUILD_CATEGORY_1_OPTION_1)

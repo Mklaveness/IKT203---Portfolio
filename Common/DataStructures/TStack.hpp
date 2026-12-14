@@ -14,7 +14,13 @@ private:
 
 public:
     TStack() : top(nullptr){}
-
+    ~TStack() {
+        while (top != nullptr) {
+            TNode<T>* cur = top;
+            top = cur->next;
+            delete cur;
+        }
+    }
 
     T* Pop();
     T* Peek();
@@ -45,7 +51,7 @@ T* TStack<T>::Peek() {
 template<typename T>
 void TStack<T>::Push(T* item) {
     if (item == nullptr){return;}
-    TNode<T>* newNode = new TNode(item);
+    auto* newNode = new TNode(item);
     newNode->next = top;
     top = newNode;
 }

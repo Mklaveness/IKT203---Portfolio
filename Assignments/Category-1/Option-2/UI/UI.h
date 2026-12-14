@@ -5,9 +5,6 @@
 #ifndef MUSICPLAYER_UI_H
 #define MUSICPLAYER_UI_H
 
-
-#include<iomanip>
-
 #include"../TSong/TSong.h"
 #include "DataStructures/TLinkedList.hpp"
 #include "DataStructures/TQueue.hpp"
@@ -24,6 +21,5 @@ void BrowseLibrary(TLinkedList<TSong>& lib, TQueue<TSong>& wish, TQueue<TSong>& 
 void PrintSong(TSong* song);
 void ClearScreen();
 void HistoryScreen(TStack<TSong> &history);
-
 
 #endif //MUSICPLAYER_UI_H
