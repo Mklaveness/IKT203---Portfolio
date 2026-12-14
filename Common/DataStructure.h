@@ -9,3 +9,4 @@
 #include "DataStructures/TVertex.hpp"
 #include "DataStructures/TGraph.hpp"
 #include "DataStructures/TMinHeap.hpp"
+#include "DataStructures/TAVLTree.hpp"

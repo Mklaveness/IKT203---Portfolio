@@ -1,12 +1,11 @@
-// Option 2 (Advanced): Console Music Player.
-
 #include <iostream>
 #include "app.h"
-#include "Calculator/Calculator.h"
+#include "Calculator/TCalculator.h"
+#include <limits>
 
 int RunApp(int argc, char* argv[]) {
 
-    Calculator calculator;
+    TCalculator calculator;
     bool active = true;
     int choice = -1;
     std::string varName;
