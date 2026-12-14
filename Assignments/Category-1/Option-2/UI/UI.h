@@ -26,7 +26,4 @@ void ClearScreen();
 void HistoryScreen(TStack<TSong> &history);
 
 
-void testData(TLinkedList<TSong>* list);
-
-
 #endif //MUSICPLAYER_UI_H

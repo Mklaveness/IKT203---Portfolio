@@ -5,25 +5,26 @@
 #ifndef IKT203_PORTFOLIO_AVLTREE_H
 #define IKT203_PORTFOLIO_AVLTREE_H
 #include <algorithm>
+#include <DataStructures/TStack.hpp>
 
 template <typename K, typename V>
 class TAVLTree {
     struct TNode {
         K _key;
         V* _value;
-        Node* _left;
-        Node* _right;
+        TNode* _left;
+        TNode* _right;
         int _height;
 
         //Node constructor
-        Node(const K &key, V* value) :
+        TNode(const K &key, V* value) :
         _key(key), _value(value), _left(nullptr), _right(nullptr), _height(0) {}
     };
 
-    Node* _root = nullptr;
+    TNode* _root = nullptr;
 
     //cleanup helper
-    void RecursiveDeletion(Node* current) {
+    void RecursiveDeletion(TNode* current) {
         if (current == nullptr) {
             return;
         }
@@ -35,22 +36,25 @@ class TAVLTree {
         delete current;
     }
 
+    //Insertion helper
+
+
     //Height and balance factor
-    int GetHeight(Node* current) {
+    int GetHeight(TNode* current) {
         if (current == nullptr) {
             return -1;
         }
         return current->_height;
     }
 
-    int GetBalanceFactor(Node* current) {
+    int GetBalanceFactor(TNode* current) {
         if (current == nullptr) {
             return -1;
         }
         return GetHeight(current->_right) - GetHeight(current->_left);
     }
 
-    void UpdateHeight(Node* current) {
+    void UpdateHeight(TNode* current) {
         if (current == nullptr) {
             return;
         }
@@ -59,11 +63,11 @@ class TAVLTree {
     }
 
     //AVL rotations
-    Node* RotateRight(Node* current) {
+    TNode* RotateRight(TNode* current) {
         //Node definitions
-        Node* x = current;
-        Node* y = current->_left;
-        Node* z = y->_right;
+        TNode* x = current;
+        TNode* y = current->_left;
+        TNode* z = y->_right;
 
         //rotation
         y->_right = x;
@@ -76,11 +80,11 @@ class TAVLTree {
         return y;
     }
 
-    Node* RotateLeft(Node* current) {
+    TNode* RotateLeft(TNode* current) {
         //Node definitions
-        Node* x = current;
-        Node* y = current->_right;
-        Node* z = y->_left;
+        TNode* x = current;
+        TNode* y = current->_right;
+        TNode* z = y->_left;
 
         //rotation
         y->_left = x;
@@ -94,16 +98,44 @@ class TAVLTree {
     }
 
     //Rebalancing
-    Node* Rebalance(Node* current) {
+    TNode* Rebalance(TNode* current) {
 
+        if (current == nullptr) {
+            return nullptr;
+        }
+
+        //update the height
+        UpdateHeight(current);
+
+        //LL
+        if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->_left) <= 0) {
+           return RotateRight(current);
+        }
+        //LR
+        if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->_left) > 0) {
+           TNode* y = RotateLeft(current->_left);
+            current->_left = y;
+           return RotateRight(current);
+        }
+        //RR
+        if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->_right) >= 0) {
+           return RotateLeft(current);
+        }
+        //RL
+        if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->_right) < 0) {
+           TNode* y = RotateRight(current->_right);
+            current->_right = y;
+           return RotateLeft(current);
+        }
+        return current;
     }
 
 public:
     //constructor
-    AVLTree() = default;
+    TAVLTree() = default;
 
     //destructor
-    ~AVLTree() {
+    ~TAVLTree() {
         RecursiveDeletion(_root);
     }
 
@@ -112,11 +144,12 @@ public:
 
         // if tree is empty
         if (_root == nullptr) {
-            _root = new Node(key, value);
+            _root = new TNode(key, value);
             return;
         }
 
-        Node* current = _root;
+        TNode* current = _root;
+        TStack<TNode> balanceStack;
 
         while (current != nullptr) {
 
@@ -131,17 +164,40 @@ public:
             //check if key is larger or smaller and move to next node / insert new node in final position
             if (current->_key < key) {
                 if (current->_right == nullptr) {
-                    current->_right = new Node(key, value);
-                    return;
+                    current->_right = new TNode(key, value);
+                    balanceStack.Push(current);
+                    break;
                 }
+                balanceStack.Push(current);
                 current = current->_right;
             }
             else if (current->_key > key) {
                 if (current->_left == nullptr) {
-                    current->_left = new Node(key, value);
-                    return;
+                    current->_left = new TNode(key, value);
+                    balanceStack.Push(current);
+                    break;
                 }
+                balanceStack.Push(current);
                 current = current->_left;
+            }
+        }
+
+        while (!balanceStack.IsEmpty()) {
+            current = balanceStack.Peek();
+            if (current == _root) {
+                _root = Rebalance(current);
+                return;
+            }
+            balanceStack.Pop();
+            TNode* parent = balanceStack.Peek();
+
+            TNode* temp = Rebalance(current);
+
+            if (parent->_left == current) {
+                parent->_left = temp;
+            }
+            else {
+                parent->_right = temp;
             }
         }
 
@@ -150,7 +206,7 @@ public:
     //Node Search
     const V* Search(const K &key) const {
 
-        Node* current = _root;
+        TNode* current = _root;
 
         while (current != nullptr) {
 

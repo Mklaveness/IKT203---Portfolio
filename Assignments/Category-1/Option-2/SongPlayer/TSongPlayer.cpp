@@ -42,3 +42,4 @@ TSong* TSongPlayer::PlayPreviousSong(TStack<TSong> &history) {
 
     return prev;
 }
+

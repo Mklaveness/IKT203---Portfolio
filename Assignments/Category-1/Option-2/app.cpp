@@ -22,7 +22,6 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     TLinkedList<TSong> songLibrary(false);
     TQueue<TSong> mainQueue;
     TQueue<TSong> wishQueue;
-    testData(&songLibrary);
     TSongPlayer songPlayer(wishQueue, mainQueue);
     TStack<TSong> historyStack;
 
