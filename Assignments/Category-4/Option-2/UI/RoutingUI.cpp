@@ -36,7 +36,7 @@ void TRoutingUI::Run() {
             case 3:
                 ShowDijkstraRoutes();
                 break;
-            case 0:
+            case 4:
                 return;
             default:
                 std::cout << "Invalid choice." << std::endl;
@@ -48,14 +48,14 @@ void TRoutingUI::Run() {
 
 void TRoutingUI::PrintMenu() const {
     std::cout << std::endl
-              << "========== Global Broadcast Multicast Router ==========" << std::endl
-              << " Source hub: " << globalSource->GetData() << std::endl
-              << "-------------------------------------------------------" << std::endl
-              << " 1. Show global network (adjacency list)" << std::endl
-              << " 2. Change source hub" << std::endl
-              << " 3. Show routing table (Dijkstra)" << std::endl
-              << " 0. Exit" << std::endl
-              << "> ";
+              << "Global Broadcast Multicast Router" << std::endl
+              << "Source hub: " << globalSource->GetData() << std::endl
+              << "Select an option:" << std::endl
+              << "1. Show global network (adjacency list)" << std::endl
+              << "2. Change source hub" << std::endl
+              << "3. Show routing table (Dijkstra)" << std::endl
+              << "4. Exit" << std::endl
+              << "Enter your choice: ";
 }
 
 void TRoutingUI::ShowNetwork(const TNetwork& aNetwork) const {
@@ -150,7 +150,7 @@ int TRoutingUI::ReadNumber() {
 }
 
 void TRoutingUI::WaitForEnter() {
-    std::cout << std::endl << "Press Enter to continue...";
+    std::cout << std::endl << "Press enter to continue";
     std::string line;
     std::getline(std::cin, line);
 }
