@@ -1,4 +1,6 @@
 #include "TExpressionTree.h"
+#include <cmath>
+#include <stdexcept>
 
 // Creates a new node within the expression tree
 TExpressionTree::TNode* TExpressionTree::CreateNode(TTokenType type, std::string* value, TNode* left, TNode* right) {
