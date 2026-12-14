@@ -7,6 +7,8 @@
 #include <string>
 class TVertex;
 class TGraph {
+    TVertex** vertices;
+    int vertexCount;
 public:
     TGraph();
     ~TGraph();
@@ -21,9 +23,7 @@ public:
     TVertex* GetVertex(int aIndex) const;
     int GetVertexCount() const;
 
-    private:
-    TVertex** vertices;
-    int vertexCount;
+
 };
 
 #endif //IKT203_PORTFOLIO_TGRAPH_H

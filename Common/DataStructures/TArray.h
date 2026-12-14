@@ -3,8 +3,12 @@
 
 template <typename T>
 class TArray {
-    public:
+    T** data;
+    int arrayIdx = 0;
+    int capacity;
+    bool ownsData;
 
+    public:
     TArray(int cap, bool ownsData);
     ~TArray();
 
@@ -20,14 +24,11 @@ class TArray {
 
     void Print();
 
+    void Sort();
+
     //Prevent coping the array, which can lead to accidentally sharing the pointers.
     TArray(const TArray& a) = delete;
     TArray<T>& operator=(const TArray<T>& a) = delete;
-private:
-    T** data;
-    int arrayIdx = 0;
-    int capacity;
-    bool ownsData;
 };
 template <typename T>
 TArray<T>::TArray(int cap, bool ownsData) :ownsData(ownsData)

@@ -27,7 +27,7 @@ TEmployee::TEmployee(std::string firstName, std::string lastName) : firstName(st
     department = static_cast<EDepartment>(getRandomNumber(0, DepartmentCount-1));
 }
 
-void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List, int& arraySize)
+void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List, int& arraySize)
 {
     //Uses ReadNamesFromFile to get each first and last name of each employee in the file, then adds them to the array and linkedlist
     ReadNamesFromFile([&](const int aIndex, const int aTotalCount, const std::string& aFirstName, const std::string& aLastName)  {

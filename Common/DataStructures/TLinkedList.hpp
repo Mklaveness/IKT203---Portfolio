@@ -9,6 +9,10 @@
 
 template<typename T>
 class TLinkedList {
+    TNode<T>* head;
+    TNode<T>* tail;
+    int count = 0;
+    bool ownsData;
 
 public:
     TLinkedList(bool ownsData);
@@ -23,12 +27,6 @@ public:
     //Prevents coping the list.
     TLinkedList(TLinkedList<T>&) = delete;
     TLinkedList<T>* operator=(TLinkedList<T>* list) = delete;
-private:
-    TNode<T>* head;
-    TNode<T>* tail;
-    int count = 0;
-    bool ownsData;
-
 };
 
 template<typename T>

@@ -8,12 +8,13 @@
 #include "DataStructure.h"
 
 int RunApp(int argc, char* argv[]) {
-	std::cout << "Runs 2"<<std::endl;
 	int arraySize = 0;
+
+
 	TLinkedList<TEmployee> masterList(true);
 	TArray<TEmployee> masterArray(100, false);
 
-	loadInnEmployees(&masterArray, masterList, arraySize);
+	TEmployee::loadInnEmployees(&masterArray, masterList, arraySize);
 
 	TMergeSort<TEmployee>::Sort(masterList, FCompareEmployeeNames);
 
@@ -38,10 +39,9 @@ int RunApp(int argc, char* argv[]) {
 	std::cout<<"Search result: "<<result<<std::endl;
 	if (result >= 0) {
 		binarySearchArray.GetObject(result)->print();
-
 	}
-	TQuickSort<TEmployee>::Sort(masterArray.GetArray(),masterArray.GetSize(), FCompareDepartments);
 
+	TQuickSort<TEmployee>::Sort(masterArray.GetArray(),masterArray.GetSize(), FCompareDepartments);
 
 	std::cout<<masterList.GetCount()<<masterArray.GetSize()<<std::endl;
 
