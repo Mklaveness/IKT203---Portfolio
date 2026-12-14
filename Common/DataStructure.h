@@ -5,3 +5,7 @@
 #include"DataStructures/TQueue.hpp"
 #include"DataStructures/TStack.hpp"
 #include "DataStructures/TArray.h"
+#include "DataStructures/TEdge.hpp"
+#include "DataStructures/TVertex.hpp"
+#include "DataStructures/TGraph.hpp"
+#include "DataStructures/TMinHeap.hpp"
