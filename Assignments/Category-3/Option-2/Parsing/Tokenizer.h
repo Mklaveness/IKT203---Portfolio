@@ -31,6 +31,7 @@ class TToken {
     void SetValue(const std::string &value) {
         _value = value;
     }
+
     std::string GetValue() const {
         return _value;
     }

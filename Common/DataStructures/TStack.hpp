@@ -4,6 +4,7 @@
 
 #pragma once
 #include<iostream>
+#include "TNode.hpp"
 
 
 template<typename T>
