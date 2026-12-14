@@ -1,17 +1,16 @@
 #pragma once
-#include "CompareFunctions.h"
+#include "CompareFunctions.hpp"
 
 
 template<typename T>
 class TQuickSort {
-    public:
-
-    static void Sort(T* arr[], int arrSize, const FCompareFunction<T>& comp);
-
-private:
     static void QuickSort(T* arr[], int aLow, int aHigh, const FCompareFunction<T>& comp);
     static int Partition(T* arr[], int low, int high, const FCompareFunction<T>& comp);
     static void Swap(T* arr[], int a, int b);
+
+    public:
+
+    static void Sort(T* arr[], int arrSize, const FCompareFunction<T>& comp);
 };
 
 template <typename T>

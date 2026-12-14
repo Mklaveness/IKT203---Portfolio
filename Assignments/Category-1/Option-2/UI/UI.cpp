@@ -13,7 +13,6 @@ void PrintSong(TSong* song) {
 }
 
 
-
 void ShowNowPlaying(TSong* song) {
     ClearScreen();
     cout << "== MUSIC PLAYER ==" << "\n";
@@ -43,7 +42,8 @@ void BrowseLibrary(TLinkedList<TSong>& lib, TQueue<TSong>& wish, TQueue<TSong>& 
         ClearScreen();
         cout << "Press 1 or 2 to navigate forwards and backwards through the library(1. to go back | 2. to go forward" << endl;
         cout << " --- Song ---" << endl;
-        cout << lib.GetObject(libChoice)->GetName() << endl;
+        PrintSong(lib.GetObject(libChoice));
+
         cout << "\npress 3 to add song to wish queue" << endl;
         cout << "Press 4 to add song to main queue" << endl;
         cout << "Press 5 to exit to main screen" << endl;
@@ -55,8 +55,8 @@ void BrowseLibrary(TLinkedList<TSong>& lib, TQueue<TSong>& wish, TQueue<TSong>& 
         int dir;
         cin >> dir;
         switch (dir) {
-            case 1: if (libChoice <= 1){message = "Go back not possible(you are at the start of the library)";} else{libChoice--;} break;
-            case 2: if (libChoice >= lib.GetCount()){message = "Not possible no more songs in library";} else {libChoice++;} break;
+            case 1: if (libChoice <= 0){message = "Go back not possible(you are at the start of the library)";} else{libChoice--;} break;
+            case 2: if (libChoice >= (lib.GetCount() - 1)){message = "Not possible no more songs in library";} else {libChoice++;} break;
             case 3: wish.Enqueue(lib.GetObject(libChoice)); message = "Song added to wish queue"; break;
             case 4: main.Enqueue(lib.GetObject(libChoice)); message = "Song added to main queue"; break;
             case 5: ClearScreen(); esc = false; break;
@@ -79,21 +79,4 @@ void HistoryScreen(TStack<TSong> &history) {
             case 1: showScreen = false; break;
         }
     }
-    return;
-}
-
-
-
-
-
-void testData(TLinkedList<TSong>* list) {
-    TSong* a = new TSong("Savner en Person", "Marstein", "Singel", 3, 20);
-    TSong* b = new TSong("Postkort", "Gjenfodt Kultur", "Roser", 2, 30);
-    TSong* c = new TSong("Kom og betal", "Undergrunn", "UG", 2, 10);
-    TSong* d = new TSong("Fa det pa", "Kjartan Lauritsen", "per", 4, 0);
-
-    list->Append(a);
-    list->Append(b);
-    list->Append(c);
-    list->Append(d);
 }

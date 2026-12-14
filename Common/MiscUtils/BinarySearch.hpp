@@ -1,19 +1,18 @@
 #pragma once
-#include "CompareFunctions.h"
+#include "CompareFunctions.hpp"
 
 template <typename T>
 class TBinarySearch {
+    static int BinarySearchRecursiv (T* arr[], int aLow, int aHigh, T* key, const FCompareFunction<T>& comp);
 
-    public:
-    static int Search(T* arr[], int const arrSize, T* key, const FCompareFunction<T>& comp);
+public:
+    static int Search(T* arr[], int arrSize, T* key, const FCompareFunction<T>& comp);
 
-private:
-static int BinarySearchRecursiv (T* arr[], int aLow, int aHigh, T* key, const FCompareFunction<T>& comp);
 };
 template <typename T>
-int TBinarySearch<T>::Search(T* arr[], int arraySize, T* key, const FCompareFunction<T>& comp)
+int TBinarySearch<T>::Search(T* arr[], const int arrSize, T* key, const FCompareFunction<T>& comp)
 {
-    int aLow = 0, aHigh = arraySize - 1;
+    int aLow = 0, aHigh = arrSize - 1;
     return BinarySearchRecursiv(arr, aLow, aHigh, key, comp);
 }
 template <typename T>

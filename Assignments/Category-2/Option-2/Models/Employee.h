@@ -2,9 +2,8 @@
 #define KATEGORI2_EMPLOYEE_H
 #include <string>
 
-//LoadInnEmployees
-#include "../../Common/DataStructures/TLinkedList.hpp"
-#include "DataStructures/TArray.h"
+#include "DataStructure.h"
+#include "DataStructures/TArray.hpp"
 
 enum EDepartment {
     IT,
@@ -19,6 +18,10 @@ enum EDepartment {
 
 
 class TEmployee {
+
+    std::string firstName;
+    std::string lastName;
+    EDepartment department;
 public:
     //Constructor
     TEmployee(std::string firstName, std::string lastName);
@@ -33,13 +36,9 @@ public:
 
     void print() const;
 
-private:
-    std::string firstName;
-    std::string lastName;
-    EDepartment department;
+    static void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List);
 };
 
 
-void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List, int& arraySize);
 
 #endif //KATEGORI2_EMPLOYEE_H

@@ -1,5 +1,5 @@
 #pragma once
-#include "TArray.h"
+#include "TArray.hpp"
 #include "TVertex.hpp"
 
 template <typename T>
@@ -59,7 +59,7 @@ bool TGraph<T>::AddEdge(const T& aFrom, const T& aTo, float aWeight) {
 template <typename T>
 TVertex<T>* TGraph<T>::FindVertex(const T& aData) const {
     for (int i = 0; i < vertices->GetSize(); i++) {
-        TVertex<T>* vertex = vertices->GetObject(i);
+        TVertex<T>* vertex = vertices->GetData(i);
         if (vertex->GetData() == aData) {
             return vertex;
         }
@@ -69,7 +69,7 @@ TVertex<T>* TGraph<T>::FindVertex(const T& aData) const {
 
 template <typename T>
 TVertex<T>* TGraph<T>::GetVertex(int aIndex) const {
-    return vertices->GetObject(aIndex);
+    return vertices->GetData(aIndex);
 }
 
 template <typename T>

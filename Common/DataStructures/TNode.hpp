@@ -10,11 +10,16 @@ class TLinkedList;
 template<typename T>
 class TMergeSort;
 
+template<typename T>
+class TQueue;
+
+template<typename T>
+class TStack;
+
 //nodes for a doubly linked list
 //generalized with template
 template<typename T>
 class TNode {
-private:
     //pointer to data / class
     T* data;
     //pinter to next node
@@ -27,7 +32,6 @@ private:
     void SetPrev(TNode<T>* node);
     void SetData(T* d);
 
-
 public:
     //constructor that sets value of node
     TNode(T* d);
@@ -37,11 +41,10 @@ public:
     TNode<T>* GetNext();
     TNode<T>* GetPrev();
 
-
-
     friend class TLinkedList<T>;
     friend class TMergeSort<T>;
-
+    friend class TQueue<T>;
+    friend class TStack<T>;
 };
 
 //contructor

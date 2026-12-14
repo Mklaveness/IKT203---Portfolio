@@ -4,16 +4,10 @@
 
 #ifndef MUSICPLAYER_TSONGPLAYER_H
 #define MUSICPLAYER_TSONGPLAYER_H
-#include"../TSong/TSong.h"
-#include "DataStructures/TQueue.hpp"
-#include "DataStructures/TStack.hpp"
 
+#include"../TSong/TSong.h"
 #include"../UI/UI.h"
 
-#include<chrono>
-#define WIN32_LEAN_AND_MEAN   // hopper over delene av Windows som definerer byte
-#define NOMINMAX              // unngår at min/max blir makroer
-#include <windows.h>
 
 
 class TSongPlayer {
@@ -25,6 +19,7 @@ public:
     TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue);
     ~TSongPlayer() = default;
 
+    
     TSong* PlayNextSong(TSong* current, TStack<TSong> &history);
     TSong* PlayPreviousSong(TStack<TSong> &history);
 };

@@ -1,5 +1,5 @@
 #pragma once
-#include "../MiscUtils/CompareFunctions.h"
+#include "../MiscUtils/CompareFunctions.hpp"
 
 template <typename T>
 class TMinHeap {

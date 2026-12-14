@@ -4,25 +4,7 @@
 
 inline const std::string MovieFilePath = std::string(STRUCTURE_DIR) + "/list_movies.txt";
 
-
-
-
-
-//Change back to
-//inline const std::string NameFilePath = std::string(STRUCTURE_DIR) + "/list_names.txt";
-
-
-
-
-inline const std::string NameFilePath = std::string(STRUCTURE_DIR) + "/Test_names.txt";
-
-
-
-
-
-
-
-
+inline const std::string NameFilePath = std::string(STRUCTURE_DIR) + "/list_names.txt";
 
 inline const std::string SongFilePath = std::string(STRUCTURE_DIR) + "/list_songs.txt";
 inline const std::string GraphCityFilePath = std::string(STRUCTURE_DIR) + "/graph_city.txt";

@@ -13,22 +13,19 @@ using namespace std;
 
 class TSong {
 private:
-    string name;
     string artist;
-    string album;
-    int minutes;
-    int seconds;
+    string title;
+    string year;
+    string genre;
+    string source;
+
 
 
 public:
-    TSong(const string& Name, const string& artist, const string& album, int minutes, int seconds);
-    ~TSong();
+    TSong(const string& artist, const string& title, const string& year, const string& genre, const string& source);
 
     string GetName();
     string GetArtist();
-    string GetAlbum();
-    int GetMinutes();
-    int GetSeconds();
 
 
     friend ostream& operator<<(ostream& os, const TSong& song);
