@@ -7,3 +7,5 @@
 #include "MiscUtils/BinarySearch.hpp"
 #include "MiscUtils/CompareFunctions.hpp"
 #include"MiscUtils/LinearSearch.hpp"
+#include "MiscUtils/ShortestPaths.h"
+#include "MiscUtils/Dijkstra.h"

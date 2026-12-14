@@ -25,6 +25,10 @@ public:
 
     void LoadSongs();
     TLinkedList<TSong>& GetLibrary();
+
+    TSong* GetSong(int idx);
+    int GetCount();
+    bool IsValidIndex(int i);
 };
 
 

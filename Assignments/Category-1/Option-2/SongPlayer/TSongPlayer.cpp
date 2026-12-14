@@ -5,23 +5,20 @@
 #include "TSongPlayer.h"
 
 
-TSongPlayer::TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue) : wishQueue(wishQueue), mainQueue(mainQueue){}
+TSongPlayer::TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue, TStack<TSong>& history) : wishQueue(wishQueue), mainQueue(mainQueue), history(history){}
 
 
-TSong* TSongPlayer::PlayNextSong(TSong* current, TStack<TSong> &history) {
+TSong* TSongPlayer::PlayNextSong(TSong* current) {
     if (current != nullptr) {
         history.Push(current);
     }
 
     if (wishQueue.IsEmpty() && mainQueue.IsEmpty()) {
-        cout << "wish queue runned empty" << endl;
         return nullptr;
     }
 
-
     TSong* song;
     if (wishQueue.IsEmpty()) {
-        cout << "this line is runned" << endl;
         song = mainQueue.Peek();
         mainQueue.Dequeue();
         return song;
@@ -33,9 +30,9 @@ TSong* TSongPlayer::PlayNextSong(TSong* current, TStack<TSong> &history) {
     }
 }
 
-TSong* TSongPlayer::PlayPreviousSong(TStack<TSong> &history) {
+TSong* TSongPlayer::PlayPreviousSong() {
     if (history.IsEmpty()) {
-        cout << "no songs to play in history" << "\n";
+        std::cout << "no songs to play in history" << "\n";
         return nullptr;
     }
 
@@ -43,5 +40,21 @@ TSong* TSongPlayer::PlayPreviousSong(TStack<TSong> &history) {
     history.Pop();
 
     return prev;
+}
+
+void TSongPlayer::AddToWish(TSong* song) {
+    if (song != nullptr) {
+        wishQueue.Enqueue(song);
+    }
+}
+
+void TSongPlayer::AddToMain(TSong* song) {
+    if (song != nullptr) {
+        mainQueue.Enqueue(song);
+    }
+}
+
+TStack<TSong>& TSongPlayer::GetHistory() {
+    return history;
 }
 

@@ -1,21 +1,16 @@
-//
-// Created by Sander on 12/6/2026.
-//
-
 #ifndef IKT203_PORTFOLIO_TCALCULATOR_H
 #define IKT203_PORTFOLIO_TCALCULATOR_H
-#include "../Trees/TAVLTree.h"
-#include "../Trees/TExpressionTree.h"
-#include "../Parsing/Tparser.h"
+#include "DataStructures/TAVLTree.hpp"
+#include <string>
 
 
-class Calculator {
+class TCalculator {
 
     TAVLTree<std::string, double> avlTree;
 
 
 public:
-    Calculator() = default;
+    TCalculator() = default;
 
     void SetVariable(const std::string &varName, double value);
     const double *GetVariable(const std::string &varName) const;

@@ -14,14 +14,17 @@ class TSongPlayer {
 private:
     TQueue<TSong>& wishQueue;
     TQueue<TSong>& mainQueue;
+    TStack<TSong>& history;
 
 public:
-    TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue);
+    TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue, TStack<TSong>& history);
     ~TSongPlayer() = default;
 
-    
-    TSong* PlayNextSong(TSong* current, TStack<TSong> &history);
-    TSong* PlayPreviousSong(TStack<TSong> &history);
+    void AddToWish(TSong* song);
+    void AddToMain(TSong* song);
+    TSong* PlayNextSong(TSong* current);
+    TSong* PlayPreviousSong();
+    TStack<TSong>& GetHistory();
 };
 
 

@@ -1,22 +1,20 @@
-//
-// Created by Sander on 12/6/2026.
-//
-
-#include "Calculator.h"
+#include "TCalculator.h"
+#include "../Parsing/TParser.h"
+#include "../Trees/TExpressionTree.h"
 
 
 //Set Variable in AVLTree
-void Calculator::SetVariable(const std::string &varName, double value) {
+void TCalculator::SetVariable(const std::string &varName, double value) {
     auto *valuePtr = new double(value);
     avlTree.Insert(varName, valuePtr);
 }
 
 //Get Variable from AVLTree
-const double *Calculator::GetVariable(const std::string &varName) const {
+const double *TCalculator::GetVariable(const std::string &varName) const {
     return avlTree.Search(varName);
 }
 
-double Calculator::Calculate(const std::string &expression) {
+double TCalculator::Calculate(const std::string &expression) {
 
     TExpressionTree expTree;
     TParser parser;

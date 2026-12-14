@@ -29,3 +29,18 @@ bool TSongLibrary::OnSongRead(const int aIndex, [[maybe_unused]] const int aTota
 TLinkedList<TSong>& TSongLibrary::GetLibrary() {
     return songLibrary;
 }
+
+TSong* TSongLibrary::GetSong(int idx) {
+    return songLibrary.GetObject(idx);
+}
+
+int TSongLibrary::GetCount() {
+    return songLibrary.GetCount();
+}
+
+bool TSongLibrary::IsValidIndex(int i) {
+    if (i >= 0 && i < songLibrary.GetCount()) {
+        return true;
+    }
+    return false;
+}
