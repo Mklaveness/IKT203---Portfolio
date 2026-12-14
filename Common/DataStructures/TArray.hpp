@@ -17,12 +17,10 @@ class TArray {
     T** GetArray() {return data;}
 
     void Add(T* newData);
-    T* GetObject(int idx);
+    T* GetData(int idx);
     int GetSize() const { return arrayIdx;}
     void Swap(int idx1, int idx2);
     void SetCapacity(int newCapacity);
-
-    void Print();
 
     void Sort();
 
@@ -66,7 +64,7 @@ void TArray<T>::Add(T* newData)
     arrayIdx++;
 }
 template <typename T>
-T* TArray<T>::GetObject(int idx)
+T* TArray<T>::GetData(int idx)
 {
     if (idx < 0 || idx >= arrayIdx) {
         return nullptr;
@@ -102,14 +100,3 @@ void TArray<T>::SetCapacity(int newCapacity)
     capacity = newCapacity;
 }
 
-template <typename T>
-void TArray<T>::Print()
-{
-    for (int i = 0; i < arrayIdx; i++) {
-        std::cout<<"---------------------"<<std::endl;
-        std::cout<<"First name: "<<data[i]->getFirstName()<<std::endl<<"Last name: "<<data[i]->getLastName()<<std::endl;
-        std::cout<<"Department: "<<data[i]->departmentToString(data[i]->getDepartment())<<std::endl;
-        std::cout<<"---------------------"<<std::endl;
-
-    }
-}
