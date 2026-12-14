@@ -28,9 +28,9 @@ int RunApp(int argc, char* argv[]) {
 	binarySearchArray.Print();
 
 	std::string firstName, lastName;
-	std::cout<<"Write the first name: "<<endl;
+	std::cout<<"Write the first name: "<<std::endl;
 	std::getline(std::cin, firstName);
-	std::cout<<"Write the last name: "<<endl;
+	std::cout<<"Write the last name: "<<std::endl;
 	std::getline(std::cin, lastName);
 
 	TEmployee* key = new TEmployee(firstName, lastName);

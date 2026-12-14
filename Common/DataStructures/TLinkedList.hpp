@@ -25,8 +25,8 @@ public:
     TNode<T>* GetTail();
 
     //Prevents coping the list.
-    TLinkedList(TLinkedList<T>&) = delete;
-    TLinkedList<T>* operator=(TLinkedList<T>* list) = delete;
+    TLinkedList(const TLinkedList<T>&) = delete;
+    TLinkedList<T>& operator=(const TLinkedList<T>& list) = delete;
 };
 
 template<typename T>

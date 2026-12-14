@@ -7,7 +7,6 @@ add_executable(Category-3
         Option-2/Calculator/Calculator.h
         Option-2/Calculator/Calculator.cpp
         Option-2/Trees/TAVLTree.cpp
-        Option-2/Tokens/Tokenizer.h
         Option-2/Trees/TExpressionTree.h
         Option-2/Trees/TExpressionTree.h
         Option-2/Parsing/Tparser.h
