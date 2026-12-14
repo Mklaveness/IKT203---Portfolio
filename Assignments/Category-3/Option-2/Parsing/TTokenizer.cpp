@@ -3,22 +3,22 @@
 
 // Add a token
 bool TTokenizer::AddToken(TToken* token) {
-    if (_tokenCounter >= 256) {
+    if (tokenCounter >= 256) {
         delete token;
         std::cerr << "Tokenizer overflow" << std::endl;
         return false;
     }
-    _tokenArray[_tokenCounter] = token;
-    _tokenCounter++;
+    tokenArray[tokenCounter] = token;
+    tokenCounter++;
     return true;
 }
 
 // clear the array
 void TTokenizer::ClearArray() {
-    for (int i = 0; i < _tokenCounter; i++) {
-        delete _tokenArray[i];
+    for (int i = 0; i < tokenCounter; i++) {
+        delete tokenArray[i];
     }
-    _tokenCounter = 0;
+    tokenCounter = 0;
 }
 
 
@@ -109,10 +109,10 @@ bool TTokenizer::Tokenize(const std::string &expression) {
 }
 
 TToken* TTokenizer::GetToken(int index) const {
-    if (index < 0 || index >= _tokenCounter) return nullptr;
-    return _tokenArray[index];
+    if (index < 0 || index >= tokenCounter) return nullptr;
+    return tokenArray[index];
 }
 
 int TTokenizer::GetTokenCount() const {
-    return _tokenCounter;
+    return tokenCounter;
 }

@@ -8,9 +8,9 @@
 
 class TParser {
 
-    TTokenizer _tokenizer;
-    TStack<TExpressionTree::TNode> _operandStack;
-    TStack<TToken> _operatorStack;
+    TTokenizer tokenizer;
+    TStack<TExpressionTree::TNode> operandStack;
+    TStack<TToken> operatorStack;
 
 
     static int GetOperatorPriority(const TToken &operatorToken);
