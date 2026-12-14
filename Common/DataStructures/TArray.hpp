@@ -22,8 +22,6 @@ class TArray {
     void Swap(int idx1, int idx2);
     void SetCapacity(int newCapacity);
 
-    void Sort();
-
     //Prevent coping the array, which can lead to accidentally sharing the pointers.
     TArray(const TArray& a) = delete;
     TArray<T>& operator=(const TArray<T>& a) = delete;

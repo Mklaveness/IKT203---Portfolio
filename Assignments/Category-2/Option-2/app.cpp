@@ -11,22 +11,20 @@ static void PrintMenu()
 	std::cout << std::endl;
 	std::cout << "Category 2:" << std::endl;
 	std::cout << "1: Show all employees from the linked list" << std::endl;
-	std::cout << "2: Sort the linked list by name with merge Sort" << std::endl;
+	std::cout << "2: Sort the linked list by name with Merge sort" << std::endl;
 	std::cout << "3: Show all employees from the array" << std::endl;
-	std::cout << "4: Sort the array by department with quick Sort" << std::endl;
-	std::cout << "5: Search for employee with binary Search" << std::endl;
-	std::cout << "6: Exit" << std::endl;
+	std::cout << "4: Sort the array by department with Quick sort" << std::endl;
+	std::cout << "5: Search for employee with Binary Search" << std::endl;
+	std::cout << "6: Search for employee with Linear search (Additional)" << std::endl;
+	std::cout << "7: Exit" << std::endl;
 	std::cout << "Choice: "<<std::endl;
 }
 
 int RunApp(int argc, char* argv[]) {
-
-
 	TLinkedList<TEmployee> masterList(true);
 	TArray<TEmployee> masterArray(1, false);
 
 	TEmployee::loadInnEmployees(&masterArray, masterList);
-
 
 	bool run = true, isSorted = false;
 	int choise = 0;
@@ -34,6 +32,7 @@ int RunApp(int argc, char* argv[]) {
 	while (run) {
 		PrintMenu();
 		std::cin >> choise;
+		if (std::cin.eof()) {break;}
 		if (std::cin.fail()) {
 			std::cin.clear();
 			std::cin.ignore(100, '\n');
@@ -91,7 +90,26 @@ int RunApp(int argc, char* argv[]) {
 				delete key;
 				break;
 			}
-			case 6:
+			case 6: {
+
+				std::string firstName, lastName;
+				std::cout<<"Write the last name: "<<std::endl;
+				std::cin>> lastName;
+				std::cout<<"Write the first name: "<<std::endl;
+				std::cin >> firstName;
+
+				TEmployee* key = new TEmployee(firstName, lastName);
+				int result = TLinearSearch<TEmployee>::Search(masterArray.GetArray(),key,masterArray.GetSize(), FCompareEmployeeNames);
+				std::cout<<"Search result: "<<result<<std::endl;
+				if (result >= 0) {
+					masterArray.GetData(result)->print();
+				} else {
+					std::cout<<"Not found"<<std::endl;
+				}
+				delete key;
+				break;
+			}
+			case 7:
 				run = false;
 				break;
 			default:
@@ -99,10 +117,5 @@ int RunApp(int argc, char* argv[]) {
 				break;
 		}
 	}
-
-
-	std::cout<<masterList.GetCount()<<masterArray.GetSize()<<std::endl;
-
-
 	return 0;
 }

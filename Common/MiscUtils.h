@@ -6,3 +6,4 @@
 #include "MiscUtils/QuickSort.hpp"
 #include "MiscUtils/BinarySearch.hpp"
 #include "MiscUtils/CompareFunctions.hpp"
+#include"MiscUtils/LinearSearch.hpp"

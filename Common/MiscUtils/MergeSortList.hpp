@@ -1,7 +1,6 @@
 #pragma once
 #include "DataStructures/TLinkedList.hpp"
 #include "CompareFunctions.hpp"
-//Merge Sort
 
 
 template<typename T>
