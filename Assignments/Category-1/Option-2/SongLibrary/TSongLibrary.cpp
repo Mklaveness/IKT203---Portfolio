@@ -14,7 +14,7 @@ bool TSongLibrary::OnSongRead(const int aIndex, [[maybe_unused]] const int aTota
                               const std::string& aArtist, const std::string& aTitle,
                               const std::string& aYear, const std::string& aGenre,
                               const std::string& aSource) {
-    if (aIndex == songAmount) {
+    if (aIndex == aTotalCount) {
         return false;
     }
     std::string source = aSource;

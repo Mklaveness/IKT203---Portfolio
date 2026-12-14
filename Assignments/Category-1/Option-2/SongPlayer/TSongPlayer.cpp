@@ -14,12 +14,14 @@ TSong* TSongPlayer::PlayNextSong(TSong* current, TStack<TSong> &history) {
     }
 
     if (wishQueue.IsEmpty() && mainQueue.IsEmpty()) {
+        cout << "wish queue runned empty" << endl;
         return nullptr;
     }
 
 
     TSong* song;
     if (wishQueue.IsEmpty()) {
+        cout << "this line is runned" << endl;
         song = mainQueue.Peek();
         mainQueue.Dequeue();
         return song;

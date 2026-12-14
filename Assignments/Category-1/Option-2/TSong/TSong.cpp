@@ -7,9 +7,6 @@
 
 TSong::TSong(const string& artist, const string& title, const string& year, const string& genre, const string& source) :
 title(title), artist(artist), year(year), genre(genre), source(source){}
-TSong::~TSong(){}
-
-
 
 
 string TSong::GetName() {
@@ -18,8 +15,6 @@ string TSong::GetName() {
 string TSong::GetArtist() {
     return artist;
 }
-
-
 
 
 ostream& operator<<(ostream& os, const TSong& Song)

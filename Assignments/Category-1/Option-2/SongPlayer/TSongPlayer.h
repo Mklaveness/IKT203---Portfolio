@@ -4,15 +4,10 @@
 
 #ifndef MUSICPLAYER_TSONGPLAYER_H
 #define MUSICPLAYER_TSONGPLAYER_H
-#include"../TSong/TSong.h"
-#include "DataStructures/TQueue.hpp"
-#include "DataStructures/TStack.hpp"
 
+#include"../TSong/TSong.h"
 #include"../UI/UI.h"
 
-#define WIN32_LEAN_AND_MEAN   // hopper over delene av Windows som definerer byte
-#define NOMINMAX              // unngår at min/max blir makroer
-#include <windows.h>
 
 
 class TSongPlayer {

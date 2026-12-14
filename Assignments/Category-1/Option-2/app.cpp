@@ -20,7 +20,7 @@
 using namespace std;
 
 int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
-    TSongLibrary songLibrary(10,true);
+    TSongLibrary songLibrary;
     songLibrary.LoadSongs();
 
     TQueue<TSong> mainQueue;
@@ -30,12 +30,13 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
     bool isRunning = true;
     int menuChoice = 0;
-    int libChoice = 1;
+    int libChoice = 0;
     TSong* nowPlaying = nullptr;
     while (isRunning) {
         ShowNowPlaying(nowPlaying);
         PrintMainMenu();
         cin >> menuChoice;
+
 
         switch (menuChoice) {
             case 1: {

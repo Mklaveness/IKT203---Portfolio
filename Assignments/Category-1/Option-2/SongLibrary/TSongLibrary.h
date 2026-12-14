@@ -12,16 +12,15 @@
 
 class TSongLibrary {
 private:
-    TLinkedList<TSong> songLibrary;
-    int songAmount;
+    TLinkedList<TSong> songLibrary {true};
 
-    bool OnSongRead(const int aIndex, const int aTotalCount,
+    bool OnSongRead(int aIndex, int aTotalCount,
         const std::string& aArtist, const std::string& aTitle,
         const std::string& aYear, const std::string& aGenre,
         const std::string& aSource);
 
 public:
-    TSongLibrary(int songAmount, bool ownsData) : songAmount(songAmount), songLibrary(ownsData) {}
+    TSongLibrary() = default;
     ~TSongLibrary(){}
 
     void LoadSongs();
