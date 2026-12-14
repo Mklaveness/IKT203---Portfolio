@@ -6,13 +6,12 @@
 #define IKT203_PORTFOLIO_TCALCULATOR_H
 #include "../Trees/TAVLTree.h"
 #include "../Trees/TExpressionTree.h"
-
+#include "../Parsing/Tparser.h"
 
 
 class Calculator {
 
     TAVLTree<std::string, double> avlTree;
-    TExpressionTree expTree;
 
 
 public:

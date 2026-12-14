@@ -18,4 +18,11 @@ const double *Calculator::GetVariable(const std::string &varName) const {
 
 double Calculator::Calculate(const std::string &expression) {
 
+    TExpressionTree expTree;
+    TParser parser;
+
+
+    if (!parser.Parse(avlTree, expTree, expression)) throw std::runtime_error("Invalid expression");
+
+    return expTree.Evaluate();
 }
