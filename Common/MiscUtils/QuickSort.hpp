@@ -1,5 +1,5 @@
 #pragma once
-#include "CompareFunctions.h"
+#include "CompareFunctions.hpp"
 
 
 template<typename T>

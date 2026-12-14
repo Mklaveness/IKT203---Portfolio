@@ -3,7 +3,7 @@
 #include <string>
 
 #include "DataStructure.h"
-#include "DataStructures/TArray.h"
+#include "DataStructures/TArray.hpp"
 
 enum EDepartment {
     IT,
@@ -36,7 +36,7 @@ public:
 
     void print() const;
 
-    static void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List, int& arraySize);
+    static void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List);
 };
 
 

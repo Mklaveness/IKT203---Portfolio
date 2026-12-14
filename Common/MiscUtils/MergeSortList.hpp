@@ -1,6 +1,6 @@
 #pragma once
 #include "DataStructures/TLinkedList.hpp"
-#include "CompareFunctions.h"
+#include "CompareFunctions.hpp"
 //Merge Sort
 
 

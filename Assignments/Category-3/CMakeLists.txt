@@ -1,15 +1,16 @@
 # "ON" = build Option 1, "OFF" = build Option 2.
-option(BUILD_CATEGORY_3_OPTION_1 "Build Assignment-Category 3 Option 1 (Standard)" ON)
+option(BUILD_CATEGORY_3_OPTION_1 "Build Assignment-Category 3 Option 1 (Standard)" OFF)
 
 add_executable(Category-3
     main.cpp
-        Option-2/Trees/TAVLTree.h
-        Option-2/Calculator/Calculator.h
-        Option-2/Calculator/Calculator.cpp
-        Option-2/Trees/TAVLTree.cpp
+        Option-2/Calculator/TCalculator.h
+        Option-2/Calculator/TCalculator.cpp
         Option-2/Trees/TExpressionTree.h
-        Option-2/Trees/TExpressionTree.h
-        Option-2/Parsing/Tparser.h
+        Option-2/Parsing/TParser.h
+        Option-2/Parsing/TToken.h
+        Option-2/Parsing/TParser.cpp
+        Option-2/Parsing/TTokenizer.cpp
+        Option-2/Trees/TExpressionTree.cpp
 )
 
 # Conditionally add the correct source file

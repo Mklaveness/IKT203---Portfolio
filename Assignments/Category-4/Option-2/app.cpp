@@ -1,9 +1,16 @@
-// Option 2 (Advanced): Console Music Player.
-
-#include <iostream>
 #include "app.h"
 
-int RunApp(int argc, char* argv[]) {
+#include "StructureReader.h"
+#include "graph/GraphLoader.h"
+#include "UI/RoutingUI.h"
 
-	return 0;
+int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
+    TNetwork* globalNetwork = new TNetwork();
+    TGraphLoader(globalNetwork).Load(GraphEsportGlobalFilePath);
+
+    TRoutingUI ui(globalNetwork);
+    ui.Run();
+
+    delete globalNetwork;
+    return 0;
 }
