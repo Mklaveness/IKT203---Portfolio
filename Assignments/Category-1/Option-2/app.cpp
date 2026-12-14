@@ -1,23 +1,61 @@
 // Option 2 part of Assignments/Category-1
 #include "app.h"
-
 #include <iostream>
-#include <conio.h> // library so that can use arrow keys to navigate the song library (fun!)
-
-// Generiske datastrukturer (ligger i Common/DataStructures/)
-#include "DataStructures/TLinkedList.hpp"
-#include "DataStructures/TQueue.hpp"
-#include "DataStructures/TStack.hpp"
-
-// Musikkspesifikk kode (ligger i Option-2/)
-#include "SongLibrary/TSongLibrary.h"
-#include "TSong/TSong.h"
-#include "UI/UI.h"
-#include "SongPlayer/TSongPlayer.h"
 
 
 
-using namespace std;
+
+
+static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player, int& position) {
+    std::string message;
+    bool browsing = true;
+    int nav = 0;
+
+    while (browsing) {
+        PrintBrowseScreen(lib.GetSong(position), message);
+        message.clear();
+        std::cin >> nav;
+        switch (nav) {
+            case 1: {
+                if (lib.IsValidIndex(position - 1)) position--;
+                else message = "Go back not possible(you are at the start of the library)";
+                break;
+            }
+            case 2: {
+                if (lib.IsValidIndex(position + 1)) position++;
+                else message = "Not possible no more songs in library";
+                break;
+            }
+            case 3: {
+                player.AddToWish(lib.GetSong(position));
+                message = "Song added to wish queue";
+                break;
+            }
+            case 4: {
+                player.AddToMain(lib.GetSong(position));
+                message = "Song added to main queue";
+                break;
+            }
+            case 5: {
+                browsing = false;
+                break;
+            }
+            default: message = "invalid choice"; break;
+        }
+    }
+}
+
+static void HistoryScreen(TSongPlayer& player) {
+    bool showing = true;
+    while (showing) {
+        PrintHistoryScreen(player.GetHistory());
+        int option;
+        std::cin >> option;
+        switch (option) {
+            case 1: showing = false; break;
+        }
+    }
+}
 
 int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     TSongLibrary songLibrary;
@@ -25,8 +63,8 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
     TQueue<TSong> mainQueue;
     TQueue<TSong> wishQueue;
-    TSongPlayer songPlayer(wishQueue, mainQueue);
     TStack<TSong> historyStack;
+    TSongPlayer songPlayer(wishQueue, mainQueue, historyStack);
 
     bool isRunning = true;
     int menuChoice = 0;
@@ -35,25 +73,27 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     while (isRunning) {
         ShowNowPlaying(nowPlaying);
         PrintMainMenu();
-        cin >> menuChoice;
+        std::cin >> menuChoice;
 
 
         switch (menuChoice) {
             case 1: {
-                BrowseLibrary(songLibrary.GetLibrary(), wishQueue, mainQueue, libChoice);
+                BrowseLibrary(songLibrary, songPlayer, libChoice);
                 break;
             }
             case 2: {
-                nowPlaying = songPlayer.PlayNextSong(nowPlaying, historyStack);
+                nowPlaying = songPlayer.PlayNextSong(nowPlaying);
                 break;
             }
             case 3: {
-                nowPlaying = songPlayer.PlayPreviousSong(historyStack);
+                nowPlaying = songPlayer.PlayPreviousSong();
                 break;
             }
-            case 4: HistoryScreen(historyStack); break;
+            case 4: HistoryScreen(songPlayer); break;
             case 5: isRunning = false; break;
         }
     }
     return 0;
 }
+
+

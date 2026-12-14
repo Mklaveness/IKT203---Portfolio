@@ -9,26 +9,25 @@
 
 #include<ostream>
 
-using namespace std;
 
 class TSong {
 private:
-    string artist;
-    string title;
-    string year;
-    string genre;
-    string source;
+    std::string artist;
+    std::string title;
+    std::string year;
+    std::string genre;
+    std::string source;
 
 
 
 public:
-    TSong(const string& artist, const string& title, const string& year, const string& genre, const string& source);
+    TSong(const std::string& artist, const std::string& title, const std::string& year, const std::string& genre, const std::string& source);
 
-    string GetName();
-    string GetArtist();
+    std::string GetName();
+    std::string GetArtist();
 
 
-    friend ostream& operator<<(ostream& os, const TSong& song);
+    friend std::ostream& operator<<(std::ostream& os, const TSong& song);
 };
 
 

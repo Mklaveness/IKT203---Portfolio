@@ -12,14 +12,12 @@
 
 
 
-
-using namespace std;
-
+void ClearScreen();
+void PrintSong(TSong* song);
 void ShowNowPlaying(TSong* song);
 void PrintMainMenu();
-void BrowseLibrary(TLinkedList<TSong>& lib, TQueue<TSong>& wish, TQueue<TSong>& main, int libChoice);
-void PrintSong(TSong* song);
-void ClearScreen();
-void HistoryScreen(TStack<TSong> &history);
+void PrintMessage(const std::string& message);
+void PrintBrowseScreen(TSong* song, const std::string& message);
+void PrintHistoryScreen(TStack<TSong>& history);
 
 #endif //MUSICPLAYER_UI_H
