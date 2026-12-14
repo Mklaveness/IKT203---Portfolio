@@ -26,32 +26,32 @@ bool TParser::IsRightToLeft(const TToken &operatorToken) {
 // Handles operators and functions and creates subtrees on the operand stack
 bool TParser::ProcessOperator(TExpressionTree &expTree) {
 
-    if (_operandStack.IsEmpty() || _operatorStack.IsEmpty()) {
+    if (operandStack.IsEmpty() || operatorStack.IsEmpty()) {
         return false;
     }
 
-    if (_operatorStack.Peek()->GetType() == TTokenType::FUNCTION) {
+    if (operatorStack.Peek()->GetType() == TTokenType::FUNCTION) {
 
-        const TToken *op = _operatorStack.Pop();
+        const TToken *op = operatorStack.Pop();
 
-        TExpressionTree::TNode *left = _operandStack.Pop();
+        TExpressionTree::TNode *left = operandStack.Pop();
         if (TExpressionTree::TNode *newNode = expTree.CreateNode(op->GetType(), new std::string(op->GetValue()), left)) {
-            _operandStack.Push(newNode);
+            operandStack.Push(newNode);
             return true;
         }
-    } else if (_operatorStack.Peek()->GetType() == TTokenType::OPERATOR) {
+    } else if (operatorStack.Peek()->GetType() == TTokenType::OPERATOR) {
 
-        const TToken *op = _operatorStack.Pop();
+        const TToken *op = operatorStack.Pop();
 
-        TExpressionTree::TNode *right = _operandStack.Pop();
+        TExpressionTree::TNode *right = operandStack.Pop();
 
-        if (_operandStack.IsEmpty()) {
+        if (operandStack.IsEmpty()) {
             return false;
         }
-        TExpressionTree::TNode *left = _operandStack.Pop();
+        TExpressionTree::TNode *left = operandStack.Pop();
 
         if (TExpressionTree::TNode *newNode = expTree.CreateNode(op->GetType(), new std::string(op->GetValue()), left, right)) {
-            _operandStack.Push(newNode);
+            operandStack.Push(newNode);
             return true;
         }
     }
@@ -60,16 +60,16 @@ bool TParser::ProcessOperator(TExpressionTree &expTree) {
 
 // Parse the actual expression and create the expression tree
 bool TParser::Parse(const TAVLTree<std::string, double> &avlTree,  TExpressionTree &expTree, const std::string &expression) {
-        if (!_tokenizer.Tokenize(expression)) return false;
+        if (!tokenizer.Tokenize(expression)) return false;
 
-        for (int i = 0; i < _tokenizer.GetTokenCount(); i++) {
-            TToken* token = _tokenizer.GetToken(i);
+        for (int i = 0; i < tokenizer.GetTokenCount(); i++) {
+            TToken* token = tokenizer.GetToken(i);
 
             // Check if token is Number
             if (token->GetType() == TTokenType::NUMBER) {
                TExpressionTree::TNode *newNode = expTree.CreateNode(token->GetType(), new std::string(token->GetValue()));
                 if (newNode == nullptr) return false;
-                _operandStack.Push(newNode);
+                operandStack.Push(newNode);
             }
 
             // Check if token is Variable
@@ -78,70 +78,70 @@ bool TParser::Parse(const TAVLTree<std::string, double> &avlTree,  TExpressionTr
                 if (value == nullptr) return false;
                 TExpressionTree::TNode *newNode = expTree.CreateNode(TTokenType::NUMBER, new std::string(std::to_string(*value)));
                 if (newNode == nullptr) return false;
-                _operandStack.Push(newNode);
+                operandStack.Push(newNode);
             }
 
             // Check if token is Operator
             if (token->GetType() == TTokenType::OPERATOR) {
 
-                while (!_operatorStack.IsEmpty()) {
-                    if (_operatorStack.Peek()->GetType() == TTokenType::LEFT_BRACKET) {
+                while (!operatorStack.IsEmpty()) {
+                    if (operatorStack.Peek()->GetType() == TTokenType::LEFT_BRACKET) {
                         break;
                     }
-                    if (GetOperatorPriority(*token) > GetOperatorPriority(*_operatorStack.Peek())) {
+                    if (GetOperatorPriority(*token) > GetOperatorPriority(*operatorStack.Peek())) {
                         break;
                     }
-                    if (GetOperatorPriority(*token) == GetOperatorPriority(*_operatorStack.Peek())) {
+                    if (GetOperatorPriority(*token) == GetOperatorPriority(*operatorStack.Peek())) {
                         if (IsRightToLeft(*token)) {
                             break;
                         }
                         if (!ProcessOperator(expTree)) return false;
                     }
-                    else if (GetOperatorPriority(*token) < GetOperatorPriority(*_operatorStack.Peek())) {
+                    else if (GetOperatorPriority(*token) < GetOperatorPriority(*operatorStack.Peek())) {
                         if (!ProcessOperator(expTree)) return false;
                     }
                 }
-                _operatorStack.Push(token);
+                operatorStack.Push(token);
             }
 
             // Check if token is Brackets
             if (token->GetType() == TTokenType::LEFT_BRACKET) {
-                _operatorStack.Push(token);
+                operatorStack.Push(token);
             }
 
 
             if (token->GetType() == TTokenType::RIGHT_BRACKET) {
-                while (!_operatorStack.IsEmpty() && _operatorStack.Peek()->GetType() != TTokenType::LEFT_BRACKET) {
+                while (!operatorStack.IsEmpty() && operatorStack.Peek()->GetType() != TTokenType::LEFT_BRACKET) {
                     if (!ProcessOperator(expTree)) return false;
                 }
-                if (_operatorStack.IsEmpty()) {
+                if (operatorStack.IsEmpty()) {
                     return false;
                 }
-                _operatorStack.Pop();
-                if (!_operatorStack.IsEmpty() && _operatorStack.Peek()->GetType() == TTokenType::FUNCTION) {
+                operatorStack.Pop();
+                if (!operatorStack.IsEmpty() && operatorStack.Peek()->GetType() == TTokenType::FUNCTION) {
                     if (!ProcessOperator(expTree)) return false;
                 }
             }
 
 
             if (token->GetType() == TTokenType::FUNCTION) {
-                _operatorStack.Push(token);
+                operatorStack.Push(token);
             }
         }
 
 
-        while (!_operatorStack.IsEmpty()) {
-            if (_operatorStack.Peek()->GetType() == TTokenType::LEFT_BRACKET) {
+        while (!operatorStack.IsEmpty()) {
+            if (operatorStack.Peek()->GetType() == TTokenType::LEFT_BRACKET) {
                 return false;
             }
            if (!ProcessOperator(expTree)) return false;
         }
 
-        if (_operandStack.IsEmpty()) return false;
+        if (operandStack.IsEmpty()) return false;
 
-        TExpressionTree::TNode* root = _operandStack.Pop();
+        TExpressionTree::TNode* root = operandStack.Pop();
 
-        if (!_operandStack.IsEmpty()) return false;
+        if (!operandStack.IsEmpty()) return false;
 
         expTree.SetRoot(root);
         return true;

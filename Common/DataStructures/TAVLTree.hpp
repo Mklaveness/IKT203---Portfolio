@@ -6,18 +6,18 @@
 template <typename K, typename V>
 class TAVLTree {
     struct TNode {
-        K _key;
-        V* _value;
-        TNode* _left;
-        TNode* _right;
-        int _height;
+        K key;
+        V* value;
+        TNode* left;
+        TNode* right;
+        int height;
 
         //Node constructor
         TNode(const K &key, V* value) :
-        _key(key), _value(value), _left(nullptr), _right(nullptr), _height(0) {}
+        key(key), value(value), left(nullptr), right(nullptr), height(0) {}
     };
 
-    TNode* _root = nullptr;
+    TNode* root = nullptr;
 
     //cleanup helper
     void RecursiveDeletion(TNode* current);
@@ -56,7 +56,7 @@ public:
 
 template <typename K, typename V>
 TAVLTree<K, V>::~TAVLTree() {
-    RecursiveDeletion(_root);
+    RecursiveDeletion(root);
 }
 
 template <typename K, typename V>
@@ -65,10 +65,10 @@ void TAVLTree<K, V>::RecursiveDeletion(TNode* current) {
         return;
     }
 
-    RecursiveDeletion(current->_left);
-    RecursiveDeletion(current->_right);
+    RecursiveDeletion(current->left);
+    RecursiveDeletion(current->right);
 
-    delete current->_value;
+    delete current->value;
     delete current;
 }
 
@@ -77,7 +77,7 @@ int TAVLTree<K, V>::GetHeight(TNode* current) {
     if (current == nullptr) {
         return -1;
     }
-    return current->_height;
+    return current->height;
 }
 
 template <typename K, typename V>
@@ -85,7 +85,7 @@ int TAVLTree<K, V>::GetBalanceFactor(TNode* current) {
     if (current == nullptr) {
         return -1;
     }
-    return GetHeight(current->_right) - GetHeight(current->_left);
+    return GetHeight(current->right) - GetHeight(current->left);
 }
 
 template <typename K, typename V>
@@ -93,20 +93,20 @@ void TAVLTree<K, V>::UpdateHeight(TNode* current) {
     if (current == nullptr) {
         return;
     }
-    current->_height = std::max(GetHeight(current->_left),
-        GetHeight(current->_right)) + 1;
+    current->height = std::max(GetHeight(current->left),
+        GetHeight(current->right)) + 1;
 }
 
 template <typename K, typename V>
 TAVLTree<K, V>::TNode* TAVLTree<K, V>::RotateRight(TNode* current) {
     //Node definitions
     TNode* x = current;
-    TNode* y = current->_left;
-    TNode* z = y->_right;
+    TNode* y = current->left;
+    TNode* z = y->right;
 
     //rotation
-    y->_right = x;
-    x->_left = z;
+    y->right = x;
+    x->left = z;
 
     //update the heights
     UpdateHeight(x);
@@ -119,12 +119,12 @@ template <typename K, typename V>
 TAVLTree<K, V>::TNode* TAVLTree<K, V>::RotateLeft(TNode* current) {
     //Node definitions
     TNode* x = current;
-    TNode* y = current->_right;
-    TNode* z = y->_left;
+    TNode* y = current->right;
+    TNode* z = y->left;
 
     //rotation
-    y->_left = x;
-    x->_right = z;
+    y->left = x;
+    x->right = z;
 
     //update the heights
     UpdateHeight(x);
@@ -146,23 +146,23 @@ TAVLTree<K, V>::TNode* TAVLTree<K, V>::Rebalance(TNode* current) {
     UpdateHeight(current);
 
     //LL
-    if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->_left) <= 0) {
+    if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->left) <= 0) {
         return RotateRight(current);
     }
     //LR
-    if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->_left) > 0) {
-        TNode* y = RotateLeft(current->_left);
-        current->_left = y;
+    if (GetBalanceFactor(current) <= -2 && GetBalanceFactor(current->left) > 0) {
+        TNode* y = RotateLeft(current->left);
+        current->left = y;
         return RotateRight(current);
     }
     //RR
-    if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->_right) >= 0) {
+    if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->right) >= 0) {
         return RotateLeft(current);
     }
     //RL
-    if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->_right) < 0) {
-        TNode* y = RotateRight(current->_right);
-        current->_right = y;
+    if (GetBalanceFactor(current) >= 2 && GetBalanceFactor(current->right) < 0) {
+        TNode* y = RotateRight(current->right);
+        current->right = y;
         return RotateLeft(current);
     }
     return current;
@@ -172,49 +172,49 @@ template <typename K, typename V>
 void TAVLTree<K, V>::Insert(const K &key, V* value) {
 
     // if tree is empty
-    if (_root == nullptr) {
-        _root = new TNode(key, value);
+    if (root == nullptr) {
+        root = new TNode(key, value);
         return;
     }
 
-    TNode* current = _root;
+    TNode* current = root;
     TStack<TNode> balanceStack;
 
     while (current != nullptr) {
 
         //Check if key is the same and replace value
-        if (current->_key == key) {
-            if (current->_value == value) return;
-            delete current->_value;
-            current->_value = value;
+        if (current->key == key) {
+            if (current->value == value) return;
+            delete current->value;
+            current->value = value;
             return;
         }
 
         //check if key is larger or smaller and move to next node / insert new node in final position
-        if (current->_key < key) {
-            if (current->_right == nullptr) {
-                current->_right = new TNode(key, value);
+        if (current->key < key) {
+            if (current->right == nullptr) {
+                current->right = new TNode(key, value);
                 balanceStack.Push(current);
                 break;
             }
             balanceStack.Push(current);
-            current = current->_right;
+            current = current->right;
         }
-        else if (current->_key > key) {
-            if (current->_left == nullptr) {
-                current->_left = new TNode(key, value);
+        else if (current->key > key) {
+            if (current->left == nullptr) {
+                current->left = new TNode(key, value);
                 balanceStack.Push(current);
                 break;
             }
             balanceStack.Push(current);
-            current = current->_left;
+            current = current->left;
         }
     }
 
     while (!balanceStack.IsEmpty()) {
         current = balanceStack.Peek();
-        if (current == _root) {
-            _root = Rebalance(current);
+        if (current == root) {
+            root = Rebalance(current);
             return;
         }
         balanceStack.Pop();
@@ -222,11 +222,11 @@ void TAVLTree<K, V>::Insert(const K &key, V* value) {
 
         TNode* temp = Rebalance(current);
 
-        if (parent->_left == current) {
-            parent->_left = temp;
+        if (parent->left == current) {
+            parent->left = temp;
         }
         else {
-            parent->_right = temp;
+            parent->right = temp;
         }
     }
 }
@@ -234,19 +234,19 @@ void TAVLTree<K, V>::Insert(const K &key, V* value) {
 template <typename K, typename V>
 const V* TAVLTree<K, V>::Search(const K &key) const {
 
-    TNode* current = _root;
+    TNode* current = root;
 
     while (current != nullptr) {
 
-        if (current->_key == key) {
-            return current->_value;
+        if (current->key == key) {
+            return current->value;
         }
 
-        if (current->_key < key) {
-            current = current->_right;
+        if (current->key < key) {
+            current = current->right;
         }
-        else if (current->_key > key) {
-            current = current->_left;
+        else if (current->key > key) {
+            current = current->left;
         }
     }
     return nullptr;

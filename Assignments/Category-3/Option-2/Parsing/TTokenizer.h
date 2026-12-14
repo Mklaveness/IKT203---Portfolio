@@ -7,8 +7,8 @@
 
 
 class TTokenizer {
-    TToken* _tokenArray[256] = {};
-    int _tokenCounter = 0;
+    TToken* tokenArray[256] = {};
+    int tokenCounter = 0;
 
 
     bool AddToken(TToken* token);

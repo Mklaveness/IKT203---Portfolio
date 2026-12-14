@@ -14,22 +14,22 @@ enum class TTokenType {
 
 
 class TToken {
-    std::string _value;
-    TTokenType _type;
+    std::string value;
+    TTokenType type;
 
 public:
 
-    TToken(const TTokenType type, std::string value) : _value(std::move(value)), _type(type) {}
+    TToken(const TTokenType type, std::string value) : value(std::move(value)), type(type) {}
 
-    void SetValue(const std::string &value) {
-        _value = value;
+    void SetValue(const std::string &newValue) {
+        value = newValue;
     }
 
     std::string GetValue() const {
-        return _value;
+        return value;
     }
     TTokenType GetType() const {
-        return _type;
+        return type;
     }
 };
 

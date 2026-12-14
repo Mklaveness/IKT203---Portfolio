@@ -8,20 +8,20 @@
 class TExpressionTree {
 
     struct TNode {
-        TTokenType _type;
-        std::string* _value;
-        TNode* _left;
-        TNode* _right;
+        TTokenType type;
+        std::string* value;
+        TNode* left;
+        TNode* right;
 
         //Node constructor
         TNode(const TTokenType &type, std::string* value) :
-        _type(type), _value(value), _left(nullptr), _right(nullptr) {}
+        type(type), value(value), left(nullptr), right(nullptr) {}
     };
 
 
-    TNode* _root = nullptr;
-    TNode* _nodeArray[256] = {};
-    int _nodeCounter = 0;
+    TNode* root = nullptr;
+    TNode* nodeArray[256] = {};
+    int nodeCounter = 0;
 
 
 
@@ -47,7 +47,7 @@ class TExpressionTree {
     TExpressionTree& operator=(const TExpressionTree&) = delete;
 
     double Evaluate() {
-        return RecursiveEvaluation(_root);
+        return RecursiveEvaluation(root);
     }
 };
 
