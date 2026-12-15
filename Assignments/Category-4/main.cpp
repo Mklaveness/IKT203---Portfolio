@@ -36,10 +36,10 @@ static constexpr std::string_view AssignmentName = "Category 4: Graphs & Dijkstr
 
 #if CATEGORY_4_OPTION == 1
 #include "Option-1/app.h"
-static constexpr std::string_view AssignmentOption = "Option 1 (Standard): Data Center Network Monitor 🖥️";
+static constexpr std::string_view AssignmentOption = "Option 1 (Standard): Physical Fiber Layout (Prim's Algorithm) 🏗️";
 #elif CATEGORY_4_OPTION == 2
 #include "Option-2/app.h"
-static constexpr std::string_view AssignmentOption = "Option 2 (Advanced): Inter-city Logistics Router 🚚";
+static constexpr std::string_view AssignmentOption = "Option 2 (Advanced): Global Broadcast Multicast Router (Dijkstra's) 📡";
 #endif
 
 

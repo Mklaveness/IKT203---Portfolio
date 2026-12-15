@@ -10,11 +10,6 @@ using THub = TVertex<std::string>;
 using TRoutes = TShortestPaths<std::string>;
 
 class TRoutingUI {
-public:
-    explicit TRoutingUI(TNetwork* aGlobalNetwork);
-
-    void Run();
-
 private:
     void PrintMenu() const;
     void ShowNetwork(const TNetwork& aNetwork) const;
@@ -29,6 +24,11 @@ private:
 
     TNetwork* globalNetwork;
     THub* globalSource;
+
+public:
+    explicit TRoutingUI(TNetwork* aGlobalNetwork);
+
+    void Run();
 };
 
 #endif //IKT203_PORTFOLIO_ROUTINGUI_H

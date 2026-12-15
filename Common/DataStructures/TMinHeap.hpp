@@ -3,19 +3,6 @@
 
 template <typename T>
 class TMinHeap {
-public:
-    TMinHeap(const FCompareFunction<T>& aCompare, bool aOwnsData, int aCapacity = 16);
-    ~TMinHeap();
-
-    TMinHeap(const TMinHeap&) = delete;
-    TMinHeap& operator=(const TMinHeap&) = delete;
-
-    void Push(T* aItem);
-    T* Pop();
-    T* Peek() const;
-    bool IsEmpty() const;
-    int GetSize() const;
-
 private:
     void SiftUp(int aIndex);
     void SiftDown(int aIndex);
@@ -31,6 +18,19 @@ private:
     int capacity;
     bool ownsData;
     FCompareFunction<T> compare;
+
+public:
+    TMinHeap(const FCompareFunction<T>& aCompare, bool aOwnsData, int aCapacity = 16);
+    ~TMinHeap();
+
+    TMinHeap(const TMinHeap&) = delete;
+    TMinHeap& operator=(const TMinHeap&) = delete;
+
+    void Push(T* aItem);
+    T* Pop();
+    T* Peek() const;
+    bool IsEmpty() const;
+    int GetSize() const;
 };
 
 template <typename T>
@@ -49,6 +49,7 @@ TMinHeap<T>::~TMinHeap() {
     delete[] data;
 }
 
+//Complexity: Time O(log n), Space O(1)
 template <typename T>
 void TMinHeap<T>::Push(T* aItem) {
     if (aItem == nullptr) {
@@ -62,6 +63,7 @@ void TMinHeap<T>::Push(T* aItem) {
     SiftUp(size - 1);
 }
 
+//Complexity: Time O(log n), Space O(1)
 template <typename T>
 T* TMinHeap<T>::Pop() {
     if (IsEmpty()) {
@@ -94,6 +96,7 @@ int TMinHeap<T>::GetSize() const {
     return size;
 }
 
+//Complexity: Time O(log n), Space O(1)
 template <typename T>
 void TMinHeap<T>::SiftUp(int aIndex) {
     while (aIndex > 0 && compare(data[aIndex], data[Parent(aIndex)])) {
@@ -102,6 +105,7 @@ void TMinHeap<T>::SiftUp(int aIndex) {
     }
 }
 
+//Complexity: Time O(log n), Space O(1)
 template <typename T>
 void TMinHeap<T>::SiftDown(int aIndex) {
     while (true) {
@@ -130,6 +134,7 @@ void TMinHeap<T>::Swap(int aFirst, int aSecond) {
     data[aSecond] = temp;
 }
 
+//Complexity: Time O(n),  Space O(n)
 template <typename T>
 void TMinHeap<T>::Grow() {
     int newCapacity = capacity * 2;

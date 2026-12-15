@@ -5,17 +5,17 @@ class TVertex;
 
 template <typename T>
 class TEdge {
+private:
+    TVertex<T>* from;
+    TVertex<T>* to;
+    float weight;
+
 public:
     TEdge(TVertex<T>* aFrom, TVertex<T>* aTo, float aWeight);
 
     TVertex<T>* GetFrom() const;
     TVertex<T>* GetTo() const;
     float GetWeight() const;
-
-private:
-    TVertex<T>* from;
-    TVertex<T>* to;
-    float weight;
 };
 
 template <typename T>
