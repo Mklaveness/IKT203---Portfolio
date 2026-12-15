@@ -97,4 +97,3 @@ void TArray<T>::SetCapacity(int newCapacity)
     data = newArray;
     capacity = newCapacity;
 }
-

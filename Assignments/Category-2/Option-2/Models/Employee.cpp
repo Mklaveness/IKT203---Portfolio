@@ -34,7 +34,7 @@ void TEmployee::LoadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>&
             Arr->SetCapacity(aTotalCount);
         }
 
-        //Checks if the file is finished  or something wrong has happened.
+        //Checks if the file is finished or something wrong has happened.
         if (aIndex >= aTotalCount) {
             return false;
         }

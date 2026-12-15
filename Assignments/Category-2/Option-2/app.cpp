@@ -15,7 +15,7 @@ static void PrintMenu()
 	std::cout << "2: Sort the linked list by name with Merge sort (sorts on Last name then First name)" << std::endl;
 	std::cout << "3: Show all employees from the array" << std::endl;
 	std::cout << "4: Sort the array by department with Quick sort (sorts on Department then Last name then First name)" << std::endl;
-	std::cout << "5: Search for employee with Binary Search" << std::endl;
+	std::cout << "5: Search for employee with Binary Search (can return multiple employees)" << std::endl;
 	std::cout << "6: Search for employee with Linear search (Additional)" << std::endl;
 	std::cout << "7: Exit" << std::endl;
 	std::cout << "Choice: "<<std::endl;
@@ -28,18 +28,18 @@ int RunApp(int argc, char* argv[]) {
 	TEmployee::LoadInnEmployees(&masterArray, masterList);
 
 	bool run = true, isSorted = false;
-	int choise = 0;
+	int choice = 0;
 
 	while (run) {
 		PrintMenu();
-		std::cin >> choise;
+		std::cin >> choice;
 		if (std::cin.eof()) {break;}
 		if (std::cin.fail()) {
 			std::cin.clear();
 			std::cin.ignore(100, '\n');
-			choise = 0;
+			choice = 0;
 		}
-		switch (choise) {
+		switch (choice) {
 			case 1:
 				std::cout<<"Prints the linked list"<<std::endl;
 				for (TNode<TEmployee>* n = masterList.GetHead()->GetNext(); n != masterList.GetTail(); n = n->GetNext()) {

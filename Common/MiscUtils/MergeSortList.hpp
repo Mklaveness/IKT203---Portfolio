@@ -2,11 +2,9 @@
 #include "DataStructures/TLinkedList.hpp"
 #include "CompareFunctions.hpp"
 
-
 //MergeSort big O notation:
 //Time complexity is always = O(n log(n))
 //Space = O(log(n)) recursion dept, it only moves nodes and doesn't need a new array or list.
-
 template<typename T>
 class TMergeSort {
     static TNode<T>* MergeSortRecursive(TNode<T>* startNode,int length, const FCompareFunction<T> & comp);
@@ -100,13 +98,11 @@ TNode<T>* TMergeSort<T>::MergeSortRecursive(TNode<T>* startNode, int length, con
     for (int i = 1; i < leftLength; i++) {
         middleNode = middleNode->GetNext();
     }
-
     //Sets first Node on the right side
     TNode<T>* rightNodeStart = middleNode->GetNext();
 
     //Cutts the list in two
     middleNode->SetNext(nullptr);
-
 
     TNode<T>* leftNode = MergeSortRecursive(startNode, leftLength, comp);
     TNode<T>* rightNode = MergeSortRecursive(rightNodeStart, rightLength, comp);
