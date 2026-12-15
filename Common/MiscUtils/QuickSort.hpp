@@ -47,7 +47,7 @@ void TQuickSort<T>::Swap(T* arr[], int a, int b)
 template<typename T>
 int TQuickSort<T>::Partition(T* arr[], int aLow, int aHigh, const FCompareFunction<T>& comp)
 {
-    //Sets pivot to the middle value to reduse search time, when the list is already sorted.
+    //Sets pivot to the middle value to reduse sorting time, when the list is already sorted.
     int aMid = aLow + (aHigh - aLow) / 2;
     Swap(arr, aMid, aHigh);
 

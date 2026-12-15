@@ -62,7 +62,6 @@ int RunApp(int argc, char* argv[]) {
 				std::cout<<"Sorted by department with quick Sort"<<std::endl;
 				break;
 			case 5: {
-				//
 				BinarySearchEmployees(&masterList, isSorted);
 				break;
 			}
