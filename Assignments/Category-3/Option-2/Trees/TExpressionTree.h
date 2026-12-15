@@ -31,6 +31,8 @@ class TExpressionTree {
 
     void SetRoot(TNode* root);
 
+    //Time O(n)
+    //Space O(n)
     static double RecursiveEvaluation(const TNode* node);
 
     void cleanUp();

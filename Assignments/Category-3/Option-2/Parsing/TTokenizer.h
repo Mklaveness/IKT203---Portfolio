@@ -24,6 +24,8 @@ public:
     TTokenizer(const TTokenizer&) = delete;
     TTokenizer& operator=(const TTokenizer&) = delete;
 
+    //Time O(n)
+    //Space O(n)
     bool Tokenize(const std::string &expression);
 
     //Getters

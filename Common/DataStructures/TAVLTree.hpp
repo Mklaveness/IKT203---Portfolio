@@ -48,9 +48,13 @@ public:
     TAVLTree& operator=(const TAVLTree&) = delete;
 
     //Node Insertion
+    //Time:O(log n)
+    //Space O(log n)
     void Insert(const K &key, V* value);
 
     //Node Search
+    //Time:O(log n)
+    //Space O(1)
     const V* Search(const K &key) const;
 };
 
