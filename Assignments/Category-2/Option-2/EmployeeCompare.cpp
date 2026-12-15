@@ -1,4 +1,4 @@
-#include "EmployeeCompare.h"
+#include "EmployeeCompare.hpp"
 bool FCompareEmployeeNames(const TEmployee* a, const TEmployee* b)
 {
     if (a == nullptr || b == nullptr) {

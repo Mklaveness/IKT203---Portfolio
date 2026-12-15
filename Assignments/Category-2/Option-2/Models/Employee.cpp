@@ -2,7 +2,6 @@
 #include <utility>
 #include "MiscUtils/RandomNumber.hpp"
 #include <cctype>
-//LoadInnEmployees
 #include "StructureReader.h"
 #include "iostream"
 #include "DataStructures/TArray.hpp"
@@ -44,8 +43,6 @@ void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>&
         //Adds the employee to the array and the linked List,
         Arr->Add(currEmployee);
         List.Append(currEmployee);
-
-        //Tells the lamda function to make another iteration.
         return true;
     });
 }

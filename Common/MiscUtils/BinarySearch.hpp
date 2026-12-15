@@ -5,9 +5,9 @@ template <typename T>
 class TBinarySearch {
     static int BinarySearchRecursiv (T* arr[], int aLow, int aHigh, T* key, const FCompareFunction<T>& comp);
 
+
 public:
     static int Search(T* arr[], int arrSize, T* key, const FCompareFunction<T>& comp);
-
 };
 template <typename T>
 int TBinarySearch<T>::Search(T* arr[], const int arrSize, T* key, const FCompareFunction<T>& comp)
