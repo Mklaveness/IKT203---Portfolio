@@ -1,7 +1,11 @@
 #pragma once
 #include "CompareFunctions.hpp"
 
-
+//QuickSort big O notation
+//Time complexity is on average O(n log(n)), worst case is O(n^2).
+//Middle pivot avoids the worst case when the array is already sorted.
+//Space complexity is on average O(log(n)).
+//Not stable.
 template<typename T>
 class TQuickSort {
     static void QuickSort(T* arr[], int aLow, int aHigh, const FCompareFunction<T>& comp);

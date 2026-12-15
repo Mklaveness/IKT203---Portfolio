@@ -22,8 +22,8 @@ else()
         "Option-2/app.h"
             "Option-2/Models/Employee.h"
             "Option-2/Models/Employee.cpp"
-            "Option-2/EmployeeCompare.cpp"
-            "Option-2/EmployeeSearch.cpp"
+            "Option-2/Employee/EmployeeCompare.cpp"
+            "Option-2/Employee/EmployeeSearch.cpp"
     )
     target_compile_definitions(Category-2 PRIVATE "CATEGORY_2_OPTION=2")
 endif()

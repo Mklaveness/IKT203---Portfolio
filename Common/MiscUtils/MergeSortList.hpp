@@ -2,6 +2,11 @@
 #include "DataStructures/TLinkedList.hpp"
 #include "CompareFunctions.hpp"
 
+
+//MergeSort big O notation:
+//Time complexity is always = O(n log(n))
+//Space = O(log(n)) recursion dept, it only moves nodes and doesn't need a new array or list.
+
 template<typename T>
 class TMergeSort {
     static TNode<T>* MergeSortRecursive(TNode<T>* startNode,int length, const FCompareFunction<T> & comp);
@@ -21,14 +26,10 @@ void TMergeSort<T>::Sort(TLinkedList<T>& list, const FCompareFunction<T>& comp)
 
     if (count <= 0) return;
 
-    //Cuts off the tail temporary
     TNode<T>* lastNode = tail->GetPrev();
     lastNode->SetNext(nullptr);
 
-    //Sets the dummy node to the first node after it has been sorted
     head->SetNext(MergeSortRecursive(head->GetNext(), count, comp));
-
-    //Sets prev pointers
     TNode<T>* curr = head;
     while (curr->GetNext() != nullptr) {
         TNode<T>* temp = curr->GetNext();
@@ -43,10 +44,8 @@ void TMergeSort<T>::Sort(TLinkedList<T>& list, const FCompareFunction<T>& comp)
 template<typename T>
 TNode<T>* TMergeSort<T>::Merge(TNode<T>* leftNode, TNode<T>* rightNode, const FCompareFunction<T>& comp)
 {
-    //Checks if any nodes are empty
     if (leftNode == nullptr) { return rightNode; }
     if (rightNode == nullptr) { return leftNode; }
-
 
     //Sets the new startNode to either the left node or the right node
     TNode<T>* newStartNode;

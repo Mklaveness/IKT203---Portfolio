@@ -1,11 +1,14 @@
 #pragma once
 #include "CompareFunctions.hpp"
 
+
+//Binary search big O notation
+//Time complexity is O(log(n)) the search is halved after each step.
+//Space complexity is O(log(n)) because of recursion.
+//Requires an already sorted array.
 template <typename T>
 class TBinarySearch {
     static int BinarySearchRecursiv (T* arr[], int aLow, int aHigh, T* key, const FCompareFunction<T>& comp);
-
-
 public:
     static int Search(T* arr[], int arrSize, T* key, const FCompareFunction<T>& comp);
 };

@@ -2,19 +2,19 @@
 #include <ostream>
 #include <string>
 #include "Models/Employee.h"
-#include"EmployeeCompare.hpp"
+#include "Employee/EmployeeCompare.hpp"
 #include "MiscUtils.h"
 #include "DataStructure.h"
-#include "EmployeeSearch.hpp"
+#include "Employee/EmployeeSearch.hpp"
 
 static void PrintMenu()
 {
 	std::cout << std::endl;
 	std::cout << "Category 2:" << std::endl;
 	std::cout << "1: Show all employees from the linked list" << std::endl;
-	std::cout << "2: Sort the linked list by name with Merge sort" << std::endl;
+	std::cout << "2: Sort the linked list by name with Merge sort (sorts on Last name then First name)" << std::endl;
 	std::cout << "3: Show all employees from the array" << std::endl;
-	std::cout << "4: Sort the array by department with Quick sort" << std::endl;
+	std::cout << "4: Sort the array by department with Quick sort (sorts on Department then Last name then First name)" << std::endl;
 	std::cout << "5: Search for employee with Binary Search" << std::endl;
 	std::cout << "6: Search for employee with Linear search (Additional)" << std::endl;
 	std::cout << "7: Exit" << std::endl;
@@ -25,7 +25,7 @@ int RunApp(int argc, char* argv[]) {
 	TLinkedList<TEmployee> masterList(true);
 	TArray<TEmployee> masterArray(1, false);
 
-	TEmployee::loadInnEmployees(&masterArray, masterList);
+	TEmployee::LoadInnEmployees(&masterArray, masterList);
 
 	bool run = true, isSorted = false;
 	int choise = 0;
@@ -43,7 +43,7 @@ int RunApp(int argc, char* argv[]) {
 			case 1:
 				std::cout<<"Prints the linked list"<<std::endl;
 				for (TNode<TEmployee>* n = masterList.GetHead()->GetNext(); n != masterList.GetTail(); n = n->GetNext()) {
-					n->GetData()->print();
+					n->GetData()->Print();
 				}
 				break;
 			case 2:
@@ -54,7 +54,7 @@ int RunApp(int argc, char* argv[]) {
 			case 3:
 				std::cout<<"Prints the array"<<std::endl;
 				for (int i= 0; i < masterArray.GetSize(); i++) {
-					masterArray.GetData(i)->print();
+					masterArray.GetData(i)->Print();
 				}
 				break;
 			case 4:
@@ -62,6 +62,7 @@ int RunApp(int argc, char* argv[]) {
 				std::cout<<"Sorted by department with quick Sort"<<std::endl;
 				break;
 			case 5: {
+				//
 				BinarySearchEmployees(&masterList, isSorted);
 				break;
 			}

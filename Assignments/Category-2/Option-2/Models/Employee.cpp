@@ -3,10 +3,10 @@
 #include "MiscUtils/RandomNumber.hpp"
 #include <cctype>
 #include "StructureReader.h"
-#include "iostream"
+#include <iostream>
 #include "DataStructures/TArray.hpp"
 
-std::string TEmployee::departmentToString(const EDepartment department)
+std::string TEmployee::DepartmentToString(const EDepartment department)
 {
     switch (department) {
         case IT: return "IT";
@@ -24,7 +24,7 @@ TEmployee::TEmployee(std::string firstName, std::string lastName) : firstName(st
     department = static_cast<EDepartment>(GetRandomNumber(0, DepartmentCount-1));
 }
 
-void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List)
+void TEmployee::LoadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List)
 {
     //Uses ReadNamesFromFile to get each first and last name of each employee in the file, then adds them to the array and linkedlist
     ReadNamesFromFile([&](const int aIndex, const int aTotalCount, const std::string& aFirstName, const std::string& aLastName)  {
@@ -38,7 +38,6 @@ void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>&
         if (aIndex >= aTotalCount) {
             return false;
         }
-        //Creates a new employee
         TEmployee* currEmployee = new TEmployee(aFirstName, aLastName);
         //Adds the employee to the array and the linked List,
         Arr->Add(currEmployee);
@@ -48,10 +47,10 @@ void TEmployee::loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>&
 }
 
 
-void TEmployee::print() const
+void TEmployee::Print() const
 {
     std::cout<<"---------------------"<<std::endl;
-    std::cout<<"First name: "<<getFirstName()<<std::endl<<"Last name: "<<getLastName()<<std::endl;
-    std::cout<<"Department: "<<departmentToString(getDepartment())<<std::endl;
+    std::cout<<"First name: "<<GetFirstName()<<std::endl<<"Last name: "<<GetLastName()<<std::endl;
+    std::cout<<"Department: "<<DepartmentToString(GetDepartment())<<std::endl;
     std::cout<<"---------------------"<<std::endl;
 }

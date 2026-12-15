@@ -1,5 +1,8 @@
 #include "EmployeeSearch.hpp"
-
+bool IsTheNamesEqual(TEmployee* first, TEmployee* second)
+{
+    return(!FCompareEmployeeNames(first, second) && !FCompareEmployeeNames(second, first));
+}
 
 void BinarySearchEmployees(TLinkedList<TEmployee>* masterList, bool& isSorted)
 {
@@ -21,17 +24,20 @@ void BinarySearchEmployees(TLinkedList<TEmployee>* masterList, bool& isSorted)
     int result = TBinarySearch<TEmployee>::Search(binarySearchArray.GetArray(),binarySearchArray.GetSize(),key, FCompareEmployeeNames);
 
     if (result >= 0) {
-        //Checks for more results by going left then right, then show all the accounts between
+        //Checks for more results by going left then right, then show all the employees between
         int first = result, last = result;
+        int amount = 1;
         //Go left from start value while the names are alike.
-        while (first > 0 && !FCompareEmployeeNames(binarySearchArray.GetData(first-1),key) && !FCompareEmployeeNames(key,binarySearchArray.GetData(first-1))) {
-            first--;}
-        while (last < binarySearchArray.GetSize()-1 && !FCompareEmployeeNames(binarySearchArray.GetData(last+1),key) && !FCompareEmployeeNames(key,binarySearchArray.GetData(last+1))) {
-            last++;}
+        while (first > 0 && IsTheNamesEqual(binarySearchArray.GetData(first-1), key)) {
+            first--;
+            amount++;}
+        while (last < binarySearchArray.GetSize()-1 && IsTheNamesEqual(binarySearchArray.GetData(last+1),key)) {
+            last++;
+            amount++;}
 
-        std::cout<<"Found "<<last-first+1<<" employees with that name."<<std::endl;
+        std::cout<<"Found "<<amount<<" employees with that name."<<std::endl;
         for (int i = first; i <= last; i++) {
-            binarySearchArray.GetData(i)->print();}
+            binarySearchArray.GetData(i)->Print();}
     } else {
         std::cout<<"Not found"<<std::endl;
     }
@@ -50,7 +56,7 @@ void LinearSearchEmployees(TArray<TEmployee> *masterArray)
     int result = TLinearSearch<TEmployee>::Search(masterArray->GetArray(),key,masterArray->GetSize(), FCompareEmployeeNames);
     std::cout<<"Search result: "<<result<<std::endl;
     if (result >= 0) {
-        masterArray->GetData(result)->print();
+        masterArray->GetData(result)->Print();
 
     } else {
         std::cout<<"Not found"<<std::endl;

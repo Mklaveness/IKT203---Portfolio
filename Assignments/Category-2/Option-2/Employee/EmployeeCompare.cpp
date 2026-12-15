@@ -5,12 +5,12 @@ bool FCompareEmployeeNames(const TEmployee* a, const TEmployee* b)
         return false;
     }
     //Compares last names
-    int check = FCompareStrings(a->getLastName(), b->getLastName());
+    int check = FCompareStrings(a->GetLastName(), b->GetLastName());
     if (check == -1) { return true; } //If a comes first
     if (check == 1) { return false; } //If b comes first
 
     //Checks first names
-    check = FCompareStrings(a->getFirstName(), b->getFirstName());
+    check = FCompareStrings(a->GetFirstName(), b->GetFirstName());
     if (check == -1) { return true; }
     if (check == 1) { return false; }
 
@@ -22,7 +22,7 @@ bool FCompareDepartments(const TEmployee* a, const TEmployee* b)
     if (a == nullptr || b == nullptr) {
         return false;
     }
-    int check = FCompareStrings(TEmployee::departmentToString( a->getDepartment()),TEmployee::departmentToString(b->getDepartment()));
+    int check = FCompareStrings(TEmployee::DepartmentToString( a->GetDepartment()),TEmployee::DepartmentToString(b->GetDepartment()));
     if (check == -1) { return true; }
     if (check == 1) { return false; }
 

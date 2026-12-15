@@ -23,20 +23,18 @@ class TEmployee {
     std::string lastName;
     EDepartment department;
 public:
-    //Constructor
     TEmployee(std::string firstName, std::string lastName);
 
-    //Turn the enum value to a string
-    static std::string departmentToString(EDepartment department);
+    static std::string DepartmentToString(EDepartment department);
 
 
-    const std::string& getFirstName() const{ return firstName; }
-    const std::string& getLastName() const { return lastName; }
-    EDepartment getDepartment() const { return department; }
+    const std::string& GetFirstName() const{ return firstName; }
+    const std::string& GetLastName() const { return lastName; }
+    EDepartment GetDepartment() const { return department; }
 
-    void print() const;
+    void Print() const;
 
-    static void loadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List);
+    static void LoadInnEmployees(TArray<TEmployee>* Arr, TLinkedList<TEmployee>& List);
 };
 
 

@@ -1,6 +1,10 @@
 #pragma once
 #include "CompareFunctions.hpp"
 
+//Linear search big O notation
+//Time complexity is O(n).
+//Space complexity is O(1).
+//Does not require sorted data
 template<typename T>
 class TLinearSearch {
 public:
