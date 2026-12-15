@@ -4,6 +4,14 @@
 
 template <typename T>
 class TShortestPaths {
+private:
+    bool IsValid(int aIndex) const;
+
+    TVertex<T>* source;
+    int vertexCount;
+    float* costs;
+    int* previous;
+
 public:
     static constexpr float Unreachable = std::numeric_limits<float>::infinity();
 
@@ -21,14 +29,6 @@ public:
 
     void SetCost(int aIndex, float aCost);
     void SetPrevious(int aIndex, int aPrevious);
-
-private:
-    bool IsValid(int aIndex) const;
-
-    TVertex<T>* source;
-    int vertexCount;
-    float* costs;
-    int* previous;
 };
 
 template <typename T>

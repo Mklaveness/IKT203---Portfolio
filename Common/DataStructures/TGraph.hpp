@@ -4,6 +4,10 @@
 
 template <typename T>
 class TGraph {
+private:
+    TArray<TVertex<T>>* vertices;
+    int edgeCount;
+
 public:
     explicit TGraph(int aCapacity = 16);
     ~TGraph();
@@ -18,11 +22,8 @@ public:
     TVertex<T>* GetVertex(int aIndex) const;
     int GetVertexCount() const;
     int GetEdgeCount() const;
-
-private:
-    TArray<TVertex<T>>* vertices;
-    int edgeCount;
 };
+
 
 template <typename T>
 TGraph<T>::TGraph(int aCapacity)
@@ -33,6 +34,7 @@ TGraph<T>::~TGraph() {
     delete vertices;
 }
 
+//Complexity: Time O(V), Space O(1)
 template <typename T>
 TVertex<T>* TGraph<T>::AddVertex(const T& aData) {
     TVertex<T>* existing = FindVertex(aData);
@@ -44,6 +46,7 @@ TVertex<T>* TGraph<T>::AddVertex(const T& aData) {
     return vertex;
 }
 
+//Complexity: Time O(V), Space O(1)
 template <typename T>
 bool TGraph<T>::AddEdge(const T& aFrom, const T& aTo, float aWeight) {
     TVertex<T>* from = FindVertex(aFrom);
@@ -56,6 +59,7 @@ bool TGraph<T>::AddEdge(const T& aFrom, const T& aTo, float aWeight) {
     return true;
 }
 
+//Complexity: Time O(V), Space O(1)
 template <typename T>
 TVertex<T>* TGraph<T>::FindVertex(const T& aData) const {
     for (int i = 0; i < vertices->GetSize(); i++) {

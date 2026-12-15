@@ -7,6 +7,7 @@
 TGraphLoader::TGraphLoader(TGraph<std::string>* aGraph)
     : graph(aGraph) {}
 
+//Complexity: Time O(V^2 + E * V), Space O(V + E)
 void TGraphLoader::Load(const std::string& aFilename) {
     if (graph == nullptr) {
         return;

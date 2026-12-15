@@ -26,7 +26,11 @@ void TRoutingUI::Run() {
 
     while (true) {
         PrintMenu();
-        switch (ReadNumber()) {
+        int choice = ReadNumber();
+        if (!std::cin) {
+            return;
+        }
+        switch (choice) {
             case 1:
                 ShowNetwork(*globalNetwork);
                 break;
@@ -76,12 +80,17 @@ void TRoutingUI::ShowNetwork(const TNetwork& aNetwork) const {
 }
 
 void TRoutingUI::ShowDijkstraRoutes() const {
+    if (TDijkstra<std::string>::HasNegativeEdge(*globalNetwork)) {
+        std::cout << std::endl << "The network has negative link weights; Dijkstra cannot route it." << std::endl;
+        return;
+    }
     TRoutes* routes = TDijkstra<std::string>::Run(*globalNetwork, globalSource);
     std::cout << std::endl << "Routing table (Dijkstra) from " << globalSource->GetData() << std::endl;
     ShowRoutingTable(*globalNetwork, *routes);
     delete routes;
 }
 
+//Complexity: Time O(V^2) (BuildRoute is O(V) per destination), Space O(V)
 void TRoutingUI::ShowRoutingTable(const TNetwork& aNetwork, const TRoutes& aRoutes) const {
     std::cout << std::left << std::setw(20) << "Destination" << std::right << std::setw(8) << "Cost"
               << "   Route" << std::endl
@@ -117,6 +126,7 @@ THub* TRoutingUI::SelectSource(const TNetwork& aNetwork, THub* aCurrent) const {
     return selected;
 }
 
+//Complexity: Time O(V), Space O(V)
 std::string TRoutingUI::BuildRoute(const TNetwork& aNetwork, const TRoutes& aRoutes, int aDestination) const {
     TStack<THub> route;
     int steps = 0;

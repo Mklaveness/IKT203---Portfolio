@@ -13,8 +13,28 @@ template <typename T>
 class TDijkstra {
 public:
     static TShortestPaths<T>* Run(const TGraph<T>& aGraph, TVertex<T>* aSource);
+    static bool HasNegativeEdge(const TGraph<T>& aGraph);
 };
 
+//Complexity: Time O(V + E), Space O(1)
+//Vvisits every vertex and every edge once
+template <typename T>
+bool TDijkstra<T>::HasNegativeEdge(const TGraph<T>& aGraph) {
+    bool found = false;
+    for (int i = 0; i < aGraph.GetVertexCount() && !found; i++) {
+        aGraph.GetVertex(i)->ForEachEdge([&](TEdge<T>* aEdge) {
+            if (aEdge->GetWeight() < 0.0f) {
+                found = true;
+            }
+        });
+    }
+    return found;
+}
+
+//Complexity: Time O((V + E) log V), Space O(V + E)
+//Every edge can push one candidate on the heap  with (O(log) each).
+//Outdated candidates are skipped instead of removed
+//so the heap can hold up to E items.
 template <typename T>
 TShortestPaths<T>* TDijkstra<T>::Run(const TGraph<T>& aGraph, TVertex<T>* aSource) {
     int vertexCount = aGraph.GetVertexCount();
