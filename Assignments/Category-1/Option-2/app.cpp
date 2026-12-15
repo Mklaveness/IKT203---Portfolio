@@ -3,36 +3,31 @@
 #include <iostream>
 
 
-
-
-
-static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player, int& position) {
+static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player) {
     std::string message;
     bool browsing = true;
     int nav = 0;
 
     while (browsing) {
-        PrintBrowseScreen(lib.GetSong(position), message);
+        PrintBrowseScreen(lib.Current(), message);
         message.clear();
         std::cin >> nav;
         switch (nav) {
             case 1: {
-                if (lib.IsValidIndex(position - 1)) position--;
-                else message = "Go back not possible(you are at the start of the library)";
+                if (!lib.MovePrev()) message = "Go back not possible(you are at the start of the library)";
                 break;
             }
             case 2: {
-                if (lib.IsValidIndex(position + 1)) position++;
-                else message = "Not possible no more songs in library";
+                if (!lib.MoveNext()) message = "Not possible no more songs in library";
                 break;
             }
             case 3: {
-                player.AddToWish(lib.GetSong(position));
+                player.AddToWish(lib.Current());
                 message = "Song added to wish queue";
                 break;
             }
             case 4: {
-                player.AddToMain(lib.GetSong(position));
+                player.AddToMain(lib.Current());
                 message = "Song added to main queue";
                 break;
             }
@@ -68,29 +63,39 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
 
     bool isRunning = true;
     int menuChoice = 0;
-    int libChoice = 0;
     TSong* nowPlaying = nullptr;
+    std::string message;
+
     while (isRunning) {
         ShowNowPlaying(nowPlaying);
+        PrintMessage(message);
+        message.clear();
         PrintMainMenu();
         std::cin >> menuChoice;
 
 
         switch (menuChoice) {
             case 1: {
-                BrowseLibrary(songLibrary, songPlayer, libChoice);
+                if (songLibrary.Current() == nullptr) message = "The lib is empty";
+                else BrowseLibrary(songLibrary, songPlayer);
                 break;
             }
             case 2: {
-                nowPlaying = songPlayer.PlayNextSong(nowPlaying);
+                TSong* next = songPlayer.PlayNextSong(nowPlaying);
+                if (next != nullptr) nowPlaying = next;
+                else message = "No songs in queue";
+                break;
                 break;
             }
             case 3: {
-                nowPlaying = songPlayer.PlayPreviousSong();
+                TSong* prev = songPlayer.PlayPreviousSong();
+                if (prev != nullptr) nowPlaying = prev;
+                else message = "No songs in history";
                 break;
             }
             case 4: HistoryScreen(songPlayer); break;
             case 5: isRunning = false; break;
+            default: message = "invalid choice"; break;
         }
     }
     return 0;

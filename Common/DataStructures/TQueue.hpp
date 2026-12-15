@@ -7,22 +7,32 @@ class TQueue {
 private:
     TNode<T>* head;
     TNode<T>* tail;
+    bool ownsData;
 
 public:
-    TQueue() : head(new TNode<T>(nullptr)), tail(head) {}
+    explicit TQueue(bool ownsData = false) : head(new TNode<T>(nullptr)), tail(head), ownsData(ownsData) {}
+    //time O(n) loops through every node
     ~TQueue() {
         while (head != nullptr) {
             TNode<T>* next = head->next;
+            if (ownsData) {
+                delete head->data;
+            }
             delete head;
             head = next;
         }
     }
 
+    //time O(n) every operation, tail -> enqueue, dequeue from head, peek get head next, isempty one check
     void Enqueue(T* item);
     T* Dequeue();
     T* Peek();
     bool IsEmpty() const;
 
+
+    //prevents coping the queue
+    TQueue(const TQueue&) = delete;
+    TQueue& operator=(const TQueue&) = delete;
     friend class TNode<T>;
 };
 

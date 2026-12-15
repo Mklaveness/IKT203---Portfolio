@@ -1,7 +1,3 @@
-//
-// Created by mikae on 18.11.2026.
-//
-
 #ifndef MUSICPLAYER_UI_H
 #define MUSICPLAYER_UI_H
 
@@ -10,6 +6,9 @@
 #include "DataStructures/TQueue.hpp"
 #include "DataStructures/TStack.hpp"
 
+#include<iostream>
+#include<string>
+#include<cstdlib>
 
 
 void ClearScreen();

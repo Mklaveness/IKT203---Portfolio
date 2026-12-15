@@ -15,8 +15,7 @@ public:
     ~TLinkedList();
 
     void Append(T* data);
-    T* GetObject(int idx);
-    int GetCount();
+    int GetCount() const;
     TNode<T>* GetHead();
     TNode<T>* GetTail();
 
@@ -37,13 +36,14 @@ TLinkedList<T>::TLinkedList(bool ownsData) : ownsData(ownsData) {
     tail->SetNext(nullptr);
 }
 
+//time O(n) loops thorugh list
 template <typename T>
 TLinkedList<T>::~TLinkedList() {
     TNode<T>* current = head;
     while (current != nullptr) {
         TNode<T>* next = current->GetNext();
         if (ownsData) {
-            delete current->GetData();
+            delete current->data;
         }
         delete current;
         current = next;
@@ -52,6 +52,7 @@ TLinkedList<T>::~TLinkedList() {
     tail = nullptr;
 }
 
+//Time O(1) becuase of tail sentinel
 template<typename T>
 void TLinkedList<T>::Append(T* data) {
     TNode<T>* newNode = new TNode<T>(data);
@@ -66,20 +67,7 @@ void TLinkedList<T>::Append(T* data) {
 }
 
 template<typename T>
-T* TLinkedList<T>::GetObject(int idx) {
-    if (idx < 0 || idx >= count) {
-        return nullptr;
-    }
-    TNode<T>* n = head->GetNext();
-    for(int i =1; i <= idx; i++) {
-        n = n->GetNext();
-    }
-
-    return n->GetData();
-}
-
-template<typename T>
-int TLinkedList<T>::GetCount() {
+int TLinkedList<T>::GetCount() const {
     return count;
 }
 

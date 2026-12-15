@@ -13,5 +13,3 @@
 #include "SongPlayer/TSongPlayer.h"
 
 int RunApp(int argc, char* argv[]);
-static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player, int& position);
-static void HistoryScreen(TSongPlayer& player);

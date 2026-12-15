@@ -14,6 +14,9 @@ class TSongLibrary {
 private:
     TLinkedList<TSong> songLibrary {true};
 
+    //cursor to store access to direct node O(1) instead of traversing the list O(n)
+    TNode<TSong>* cursor = nullptr;
+
     bool OnSongRead(int aIndex, int aTotalCount,
         const std::string& aArtist, const std::string& aTitle,
         const std::string& aYear, const std::string& aGenre,
@@ -21,14 +24,12 @@ private:
 
 public:
     TSongLibrary() = default;
-    ~TSongLibrary(){}
 
     void LoadSongs();
-    TLinkedList<TSong>& GetLibrary();
 
-    TSong* GetSong(int idx);
-    int GetCount();
-    bool IsValidIndex(int i);
+    TSong* Current();
+    bool MoveNext();
+    bool MovePrev();
 };
 
 

@@ -6,7 +6,7 @@
 
 
 TSong::TSong(const std::string& artist, const std::string& title, const std::string& year, const std::string& genre, const std::string& source) :
-title(title), artist(artist), year(year), genre(genre), source(source){}
+artist(artist), title(title), year(year), genre(genre), source(source){}
 
 
 std::string TSong::GetName() {

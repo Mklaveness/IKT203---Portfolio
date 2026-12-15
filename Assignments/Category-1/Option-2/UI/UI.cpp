@@ -1,11 +1,7 @@
-//
-// Created by mikae on 18.11.2026.
-//
-
 #include"UI.h"
 
 void ClearScreen() {
-    system("cls");
+    std::cout << "\033[2J\033[H" << std::flush;
 }
 
 void PrintSong(TSong* song) {
