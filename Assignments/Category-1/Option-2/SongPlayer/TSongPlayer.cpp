@@ -1,44 +1,30 @@
-//
-// Created by mikae on 18.11.2026.
-//
-
 #include "TSongPlayer.h"
 
+//every function O(1) | push, dequeue, pop, enqueue
 
 TSongPlayer::TSongPlayer(TQueue<TSong>& wishQueue, TQueue<TSong>& mainQueue, TStack<TSong>& history) : wishQueue(wishQueue), mainQueue(mainQueue), history(history){}
 
 
 TSong* TSongPlayer::PlayNextSong(TSong* current) {
-    if (current != nullptr) {
-        history.Push(current);
-    }
-
     if (wishQueue.IsEmpty() && mainQueue.IsEmpty()) {
         return nullptr;
     }
 
-    TSong* song;
+    if (current != nullptr) {
+        history.Push(current);
+    }
+
     if (wishQueue.IsEmpty()) {
-        song = mainQueue.Peek();
-        mainQueue.Dequeue();
-        return song;
+        return mainQueue.Dequeue();
     }
-    else {
-        song = wishQueue.Peek();
-        wishQueue.Dequeue();
-        return song;
-    }
+
+    return wishQueue.Dequeue();
 }
 
 TSong* TSongPlayer::PlayPreviousSong() {
-    if (history.IsEmpty()) {
-        std::cout << "no songs to play in history" << "\n";
-        return nullptr;
-    }
+    if (history.IsEmpty()) return nullptr;
 
-    TSong* prev = history.Peek();
-    history.Pop();
-
+    TSong* prev = history.Pop();
     return prev;
 }
 

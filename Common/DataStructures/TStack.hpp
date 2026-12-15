@@ -11,24 +11,34 @@ template<typename T>
 class TStack {
 private:
     TNode<T>* top;
+    bool ownsData;
 
 
 public:
-    TStack() : top(nullptr){}
+    explicit TStack(bool ownsData = false) : top(nullptr), ownsData(ownsData){}
+    //time O(n) loops through every node
     ~TStack() {
         while (top != nullptr) {
             TNode<T>* cur = top;
             top = cur->next;
+            if (ownsData) {
+                delete cur->data;
+            }
             delete cur;
         }
     }
 
+    //every operation exept printelements: O(1)
     T* Pop();
     T* Peek();
     void Push(T* item);
     bool IsEmpty();
     void PrintElements();
 
+
+    //Prevents coping the stack.
+    TStack(const TStack<T>&) = delete;
+    TStack<T>& operator=(const TStack<T>&) = delete;
     friend class TNode<T>;
 };
 
@@ -65,6 +75,7 @@ bool TStack<T>::IsEmpty() {
     return false;
 }
 
+//time O(n) loops through elements
 template<typename T>
 void TStack<T>::PrintElements() {
     if (IsEmpty()){std::cout << "no elements to show: list is empty"; return;}

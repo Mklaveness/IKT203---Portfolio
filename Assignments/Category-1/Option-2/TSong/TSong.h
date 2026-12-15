@@ -1,7 +1,3 @@
-//
-// Created by mikae on 10.11.2026.
-//
-
 #ifndef MUSICPLAYER_TSONG_H
 #define MUSICPLAYER_TSONG_H
 #include<iostream>
