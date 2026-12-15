@@ -5,7 +5,7 @@
 #include "TSongLibrary.h"
 
 
-//time O(1) every append O(1)
+//time O(n) every append O(1)
 //space O(n)
 void TSongLibrary::LoadSongs()
 {

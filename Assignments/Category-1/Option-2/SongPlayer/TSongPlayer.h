@@ -1,12 +1,9 @@
-//
-// Created by mikae on 18.11.2026.
-//
-
 #ifndef MUSICPLAYER_TSONGPLAYER_H
 #define MUSICPLAYER_TSONGPLAYER_H
 
 #include"../TSong/TSong.h"
-#include"../UI/UI.h"
+#include "DataStructures/TQueue.hpp"
+#include "DataStructures/TStack.hpp"
 
 
 
