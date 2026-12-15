@@ -16,13 +16,12 @@
 static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player) {
     std::string message;
     bool browsing = true;
-    int nav = 0;
 
     while (browsing) {
         PrintBrowseScreen(lib.Current(), message);
         message.clear();
-        std::cin >> nav;
-        switch (nav) {
+
+        switch (ReadChoice()) {
             case 1: {
                 if (!lib.MovePrev()) message = "Go back not possible(you are at the start of the library)";
                 break;
@@ -41,6 +40,7 @@ static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player) {
                 message = "Song added to main queue";
                 break;
             }
+            case INPUT_ENDED:
             case 5: {
                 browsing = false;
                 break;
@@ -54,11 +54,9 @@ static void HistoryScreen(TSongPlayer& player) {
     bool showing = true;
     while (showing) {
         PrintHistoryScreen(player.GetHistory());
-        int option;
-        std::cin >> option;
-        switch (option) {
-            case 1: showing = false; break;
-        }
+        int option = ReadChoice();
+
+        if (option == 1 || option == INPUT_ENDED) showing = false;
     }
 }
 
@@ -72,7 +70,6 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
     TSongPlayer songPlayer(wishQueue, mainQueue, historyStack);
 
     bool isRunning = true;
-    int menuChoice = 0;
     TSong* nowPlaying = nullptr;
     std::string message;
 
@@ -81,10 +78,9 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
         PrintMessage(message);
         message.clear();
         PrintMainMenu();
-        std::cin >> menuChoice;
 
 
-        switch (menuChoice) {
+        switch (ReadChoice()) {
             case 1: {
                 if (songLibrary.Current() == nullptr) message = "The lib is empty";
                 else BrowseLibrary(songLibrary, songPlayer);
@@ -95,7 +91,6 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
                 if (next != nullptr) nowPlaying = next;
                 else message = "No songs in queue";
                 break;
-                break;
             }
             case 3: {
                 TSong* prev = songPlayer.PlayPreviousSong();
@@ -104,6 +99,8 @@ int RunApp([[maybe_unused]] int argc, [[maybe_unused]] char* argv[]) {
                 break;
             }
             case 4: HistoryScreen(songPlayer); break;
+
+            case INPUT_ENDED:
             case 5: isRunning = false; break;
             default: message = "invalid choice"; break;
         }

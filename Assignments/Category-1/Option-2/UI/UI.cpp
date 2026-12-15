@@ -53,3 +53,21 @@ void PrintHistoryScreen(TStack<TSong>& history) {
     history.PrintElements();
     std::cout << "\n1. Exit to main menu\n";
 }
+
+
+#include <limits>
+
+int ReadChoice() {
+    int choice = 0;
+    std::cin >> choice;
+
+    if (std::cin.eof()) {
+        return INPUT_ENDED;
+    }
+    if (std::cin.fail()) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return 0;
+    }
+    return choice;
+}
