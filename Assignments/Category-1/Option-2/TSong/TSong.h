@@ -1,9 +1,7 @@
 #ifndef MUSICPLAYER_TSONG_H
 #define MUSICPLAYER_TSONG_H
-#include<iostream>
-#include<ctime>
-
 #include<ostream>
+#include<string>
 
 
 class TSong {

@@ -1,6 +1,16 @@
 // Option 2 part of Assignments/Category-1
 #include "app.h"
+
 #include <iostream>
+#include <string>
+
+#include "DataStructures/TQueue.hpp"
+#include "DataStructures/TStack.hpp"
+
+#include "SongLibrary/TSongLibrary.h"
+#include "SongPlayer/TSongPlayer.h"
+#include "TSong/TSong.h"
+#include "UI/UI.h"
 
 
 static void BrowseLibrary(TSongLibrary& lib, TSongPlayer& player) {

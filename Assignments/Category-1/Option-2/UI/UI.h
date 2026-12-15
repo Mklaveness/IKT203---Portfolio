@@ -1,14 +1,11 @@
 #ifndef MUSICPLAYER_UI_H
 #define MUSICPLAYER_UI_H
 
+#include<string>
+
 #include"../TSong/TSong.h"
-#include "DataStructures/TLinkedList.hpp"
-#include "DataStructures/TQueue.hpp"
 #include "DataStructures/TStack.hpp"
 
-#include<iostream>
-#include<string>
-#include<cstdlib>
 
 
 void ClearScreen();

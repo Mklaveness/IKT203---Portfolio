@@ -23,7 +23,7 @@ public:
         }
     }
 
-    //time O(n) every operation, tail -> enqueue, dequeue from head, peek get head next, isempty one check
+    //time O(1) every operation, tail -> enqueue, dequeue from head, peek get head next, isempty one check
     void Enqueue(T* item);
     T* Dequeue();
     T* Peek();
